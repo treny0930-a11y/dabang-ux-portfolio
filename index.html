@@ -1,0 +1,2345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* phone cover: stacked layout so title, phones and DABANG never overlap */
+.cover-m{display:none;container-type:inline-size;overflow:hidden;background:#fff;color:#0b0b0b;font-family:Pretendard,Inter,"Noto Sans KR",sans-serif}
+.cover-m .pad{padding:20px 20px 28px}
+.cover-m .top{display:flex;justify-content:space-between;font-size:12px;font-weight:500}
+.cover-m h1{margin:18px 0 0;font-weight:400;line-height:.86;letter-spacing:-.14em;font-size:calc((100vw - 40px) / 4.7);font-size:calc((100cqw - 40px) / 4.7)}
+.cover-m h1 .ux{display:block;font-size:1.75em;letter-spacing:-.04em;margin-bottom:.04em}
+.cover-m h1 .pf{display:block;white-space:nowrap}
+.cover-m hr{border:0;border-top:1.5px solid #0b0b0b;margin:26px 0 20px}
+.cover-m .ttl{font-weight:700;font-size:26px;line-height:1.3}
+.cover-m .sub{margin:6px 0 0;font-size:14px}
+.cover-m dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:22px 0 0}
+.cover-m dt{font-size:12px;font-weight:600;letter-spacing:.04em;color:#6f6d6c}
+.cover-m dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.cover-m .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.cover-m .stats b{display:block;font-size:clamp(26px,8vw,44px);font-weight:400;line-height:1}
+.cover-m .stats span{display:block;margin-top:8px;font-size:11px;line-height:1.5;color:#444}
+.cover-m .black{background:#0b0b0b;color:#fff;padding:28px 20px 24px;overflow:hidden}
+.cover-m .phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.cover-m .phones img{display:block;width:44%;height:auto;border:1.5px solid #0b0b0b;border-radius:18px;background:#fff}
+.cover-m .phones img+img{margin-top:36px}
+.cover-m .dab{display:block;margin-top:28px;font-size:calc((100vw - 40px) / 4.9);font-size:calc((100cqw - 40px) / 4.9);line-height:1;letter-spacing:-.01em;text-align:right;white-space:nowrap}
+@media(max-width:820px){.cover-m{display:block}.sec.cover-d{display:none}}
+</style>
+<title>DABANG UX Portfolio — 문건호</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+/* Layout: the Figma portfolio frame, section by section; each section is a 1440px absolutely positioned stage, scaled to fit the viewport width */
+:root{--ink:#0b0b0b;--paper:#ffffff}
+body{margin:0;background:var(--ink);color:var(--ink);font-family:Pretendard,Inter,"Noto Sans KR",system-ui,sans-serif}
+.sec{display:block;overflow:hidden}
+.wrap{max-width:1440px;margin:0 auto;position:relative;overflow:hidden}
+.sc{transform-origin:0 0}
+.f-pr{font-family:Pretendard,Inter,"Noto Sans KR",sans-serif;font-weight:400}
+.f-pm{font-family:Pretendard,Inter,"Noto Sans KR",sans-serif;font-weight:500}
+.f-ps{font-family:Pretendard,Inter,"Noto Sans KR",sans-serif;font-weight:600}
+.f-pb{font-family:Pretendard,Inter,"Noto Sans KR",sans-serif;font-weight:700}
+.f-nk{font-family:"Noto Sans KR",Pretendard,Inter,sans-serif;font-weight:400}
+.min-w-px{min-width:1px}.min-h-px{min-height:1px}
+.sc p,.sc div{margin:0}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+.f-an{font-family:Anton,"Noto Sans KR",Impact,sans-serif!important;font-weight:400!important;letter-spacing:-0.005em!important}
+.sec.cover-d{display:block!important}
+.cover-m{display:none!important}
+.jang{overflow:hidden;break-after:page;break-inside:avoid}
+.jang:last-child{break-after:auto}
+@page pg1{size:1440px 1021px;margin:0}.j1{page:pg1;height:1021px;background:#ffffff}
+@page pg2{size:1440px 2361px;margin:0}.j2{page:pg2;height:2361px;background:#ffffff}
+@page pg3{size:1440px 1489px;margin:0}.j3{page:pg3;height:1489px;background:#ffffff}
+@page pg4{size:1440px 1767px;margin:0}.j4{page:pg4;height:1767px;background:#0b0b0b}
+@page pg5{size:1440px 1429px;margin:0}.j5{page:pg5;height:1429px;background:#ffffff}
+@page pg6{size:1440px 1497px;margin:0}.j6{page:pg6;height:1497px;background:#efefef}
+@page pg7{size:1440px 2256px;margin:0}.j7{page:pg7;height:2256px;background:#efefef}
+@page pg8{size:1440px 3274px;margin:0}.j8{page:pg8;height:3274px;background:#ffffff}
+@page pg9{size:1440px 1469px;margin:0}.j9{page:pg9;height:1469px;background:#efefef}
+@page pg10{size:1440px 968px;margin:0}.j10{page:pg10;height:968px;background:#efefef}
+</style>
+<style>@media screen{.jang{height:auto!important}}</style>
+</head>
+<body>
+<main id="doc">
+
+<div class="jang j1">
+<section class="sec cover-d" style="background:#ffffff" aria-label="00 cover"><div class="wrap" data-h="1020.19"><div class="sc" style="width:1440px;height:1020.19px"><div class="relative bg-white h-[1020.19px] overflow-clip w-[1440px]" data-name="00 cover">
+        <div class="absolute bg-[#0b0b0b] h-[994px] left-[768px] top-0 w-[672px]" data-name="Rectangle"></div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[535.5px] left-[845.5px] rounded-[16.5px] top-[90px] w-[247.5px]" data-name="photo">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16.5px] size-full" src="img/8e951.png">
+        </div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[542.25px] left-[1138px] rounded-[16.5px] top-[195px] w-[225px]" data-name="photo">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16.5px] size-full" src="img/163ff.png">
+        </div>
+        <p style="position:absolute;left:800px;top:39px;margin:0;font-size:12px;color:#fff;white-space:nowrap;font-family:Pretendard,Inter,'Noto Sans KR',sans-serif;font-weight:500">화면: 1차 시안(v1) · 수정 시안은 08 KEY SCENE 참고</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-nowrap">
+          (PORTFOLIO)
+        </p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[12px] text-right text-white top-[39px] w-[75px]">
+          2026
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.85] left-[52.5px] not-italic text-[#0b0b0b] text-[300px] top-[97.5px] whitespace-nowrap f-an">
+          UX
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.9] left-[52.5px] not-italic text-[#0b0b0b] text-[169.5px] top-[352.5px] tracking-[-23.73px] whitespace-nowrap f-an">
+          PORTFOLIO
+        </p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pr leading-[0.9] left-[1432.5px] not-italic text-[157.5px] text-right text-white top-[742.5px] w-[675px] f-an">
+          DABANG
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[615px] w-[645px]" data-name="Rectangle"></div>
+        <div class="[word-break:break-word] absolute f-pb leading-[0] left-[60px] not-italic text-[#0b0b0b] text-[39px] top-[645px] whitespace-nowrap">
+          <p class="leading-[1.3] mb-0">다방 원룸 탐색</p>
+          <p class="leading-[1.3]">UX 개선</p>
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[15px] top-[750px] w-[645px]">
+          매물을 믿고, 망설임 없이 중개사에게 연락하기까지
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[60px] top-[881.5px] whitespace-nowrap">
+          13명
+        </p>
+        <div class="[word-break:break-word] absolute f-pm leading-[0] left-[63px] not-italic text-[#444] text-[12px] top-[949px] w-[210px]">
+          <p class="leading-[1.6] mb-0">설문 유효 응답</p>
+          <p class="leading-[1.6]">23명 응답 중 스크리닝 통과</p>
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[285px] not-italic text-[#0b0b0b] text-[60px] top-[881.5px] whitespace-nowrap">
+          76.9%
+        </p>
+        <div class="[word-break:break-word] absolute f-pm leading-[0] left-[288px] not-italic text-[#444] text-[12px] top-[949px] w-[210px]">
+          <p class="leading-[1.6] mb-0">설문(n=13) 불편 1위</p>
+          <p class="leading-[1.6]">사진을 믿기 어려움</p>
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[510px] not-italic text-[#0b0b0b] text-[60px] top-[881.5px] whitespace-nowrap">
+          61.5%
+        </p>
+        <div class="[word-break:break-word] absolute f-pm leading-[0] left-[513px] not-italic text-[#444] text-[12px] top-[949px] w-[210px]">
+          <p class="leading-[1.6] mb-0">위반건축물 불안 · 헛걸음</p>
+          <p class="leading-[1.6]">각 13명 중 8명</p>
+        </div>
+        <p class="[word-break:break-word] absolute f-ps leading-[21px] left-[60px] not-italic text-[#6f6d6c] text-[16px] top-[786px] tracking-[0.64px] whitespace-nowrap">
+          DESIGNER
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[31px] left-[60px] not-italic text-[#0a0a0a] text-[24px] top-[810px] whitespace-nowrap">
+          문건호
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[21px] left-[170px] not-italic text-[#6f6d6c] text-[16px] top-[786px] tracking-[0.64px] whitespace-nowrap">
+          ROLE
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[29px] left-[170px] not-italic text-[#0a0a0a] text-[18px] top-[814px] whitespace-nowrap">
+          UX·UI Designer (1인)
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[21px] left-[370px] not-italic text-[#6f6d6c] text-[16px] top-[786px] tracking-[0.64px] whitespace-nowrap">
+          TOOL
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[29px] left-[370px] not-italic text-[#0a0a0a] text-[18px] top-[814px] whitespace-nowrap">
+          Figma · HTML · Claude
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[21px] left-[580px] not-italic text-[#6f6d6c] text-[16px] top-[786px] tracking-[0.64px] whitespace-nowrap">
+          PERIOD
+        </p>
+        <p class="[word-break:break-word] absolute f-ps leading-[29px] left-[580px] not-italic text-[#0a0a0a] text-[18px] top-[814px] whitespace-nowrap">
+          MAY – JUL 2026
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j2">
+<section class="sec" style="background:#ffffff" aria-label="01 overview"><div class="wrap" data-h="791.19"><div class="sc" style="width:1440px;height:791.19px"><div class="relative bg-white h-[791.19px] overflow-clip w-[1440px]" data-name="01 overview">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          02 · OVERVIEW
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          OVERVIEW.
+        </p>
+        <div class="[word-break:break-word] absolute f-pb leading-[0] left-[60px] not-italic text-[#0b0b0b] text-[34.5px] top-[315px] w-[675px]">
+          <p class="leading-[1.3] mb-0">이 프로젝트는 무엇이고,</p>
+          <p class="leading-[1.3]">어디까지 확인했나</p>
+        </div>
+        <div class="absolute bg-[#efefef] h-[247.5px] left-[60px] top-[480px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[82.5px] not-italic text-[#7a7a7a] text-[12px] top-[502.5px] whitespace-nowrap">
+          성격
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[82.5px] not-italic text-[#0b0b0b] text-[15px] top-[537px] w-[270px]">
+          개인 리디자인 프로젝트. 다방과 무관한 비공식 UX 개선안이며, 다방 앱을 직접 사용하며 분석했다.
+        </p>
+        <div class="absolute bg-[#efefef] h-[247.5px] left-[390px] top-[480px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[412.5px] not-italic text-[#7a7a7a] text-[12px] top-[502.5px] whitespace-nowrap">
+          역할
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[412.5px] not-italic text-[#0b0b0b] text-[15px] top-[537px] w-[270px]">
+          설문 설계·분석 · 문제 정의 · UX/UI 설계 · HTML 프로토타입 제작 · 배포까지 단독 수행<br><br>AI 활용: 도구로 Claude를 사용했으며, 기획 전반(설문 설계·분석·문제 정의·우선순위 판단)과 디자인은 직접 수행했다.
+        </p>
+        <div class="absolute bg-[#efefef] h-[247.5px] left-[720px] top-[480px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[742.5px] not-italic text-[#7a7a7a] text-[12px] top-[502.5px] whitespace-nowrap">
+          기간
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[742.5px] not-italic text-[#0b0b0b] text-[15px] top-[537px] w-[270px]">
+          2026.05 ~ 2026.07 (프로토타입 최초 배포 2026.06.29)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[247.5px] left-[1050px] top-[480px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1072.5px] not-italic text-[#cfcfcf] text-[12px] top-[502.5px] whitespace-nowrap">
+          현재 검증 상태
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1072.5px] not-italic text-[15px] text-white top-[537px] w-[270px]">
+          설문 유효 응답 13명으로 우선순위를 조정했고, 수정 시안의 사용성 테스트는 아직 하지 않았다.
+        </p>
+      </div></div></div></section>
+<section class="sec" style="background:#ffffff" aria-label="02 topic"><div class="wrap" data-h="1568.94"><div class="sc" style="width:1440px;height:1568.94px"><div class="relative bg-white h-[1568.94px] overflow-clip w-[1440px]" data-name="02 topic">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          02 · TOPIC
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          TOPIC.
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[825px] not-italic text-[#0b0b0b] text-[15px] top-[142.5px] w-[555px]">
+          매물이 적고, 사진은 믿기 어렵고, 불법건축물인지 알 수 없었다. 연락하기도 전에 포기하게 되는 이 구조가 다방의 핵심 문제일 것이라는 가설에서 출발해, 설문으로 우선순위를 조정한 프로젝트.
+        </p>
+        <div class="[word-break:break-word] absolute f-pb leading-[0] left-[60px] not-italic text-[#0b0b0b] text-[34.5px] top-[330px] w-[675px]">
+          <p class="leading-[1.3] mb-0">다방에서 원룸을 구하다,</p>
+          <p class="leading-[1.3]">세 가지 벽에 부딪혔다</p>
+        </div>
+        <div class="absolute bg-[#efefef] h-[270px] left-[60px] top-[525px] w-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[87px] not-italic text-[#0b0b0b] text-[82.5px] top-[547.5px] whitespace-nowrap">
+          01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[87px] not-italic text-[#0b0b0b] text-[24px] top-[660px] w-[367.5px]">
+          매물이 적다
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[87px] not-italic text-[#444] text-[13.5px] top-[712.5px] w-[367.5px]">
+          예산 범위 안에서 찾을 수 있는 원룸이 너무 적어 선택지 자체가 좁다
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[270px] left-[502.5px] top-[525px] w-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[529.5px] not-italic text-[82.5px] text-white top-[547.5px] whitespace-nowrap">
+          02
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[529.5px] not-italic text-[24px] text-white top-[660px] w-[367.5px]">
+          사진을 믿기 어렵다
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[529.5px] not-italic text-[#cfcfcf] text-[13.5px] top-[712.5px] w-[367.5px]">
+          광각·보정으로 실제보다 넓고 밝게 보이는 사진 — 방문해 보면 실망한다
+        </p>
+        <div class="absolute bg-[#efefef] h-[270px] left-[945px] top-[525px] w-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[972px] not-italic text-[#0b0b0b] text-[82.5px] top-[547.5px] whitespace-nowrap">
+          03
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[972px] not-italic text-[#0b0b0b] text-[24px] top-[660px] w-[367.5px]">
+          불법건축물인지 알 수 없다
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[972px] not-italic text-[#444] text-[13.5px] top-[712.5px] w-[367.5px]">
+          싼 방이 위반건축물인지 확인할 방법이 없어 마음에 들어도 연락을 포기한다
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[187.5px] left-[60px] top-[847.5px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[90px] not-italic text-[#cfcfcf] text-[12px] top-[871.5px] whitespace-nowrap">
+          프로젝트 목적
+        </p>
+        <div class="[word-break:break-word] absolute f-pb leading-[0] left-[90px] not-italic text-[30px] text-white top-[907.5px] w-[1230px]">
+          <p class="leading-[1.3] mb-0">다방에서 원룸을 탐색할 때, 매물 정보를 충분히 신뢰한 상태에서</p>
+          <p class="leading-[1.3]">중개사에게 망설임 없이 연락하는 것</p>
+        </div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[24px] top-[1102.5px] whitespace-nowrap">
+          개선 영역
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[1152px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[48px] top-[1162.5px] whitespace-nowrap">
+          01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[172.5px] not-italic text-[#0b0b0b] text-[21px] top-[1167px] w-[390px]">
+          매물 정보 신뢰도 강화
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[600px] not-italic text-[#333] text-[13.5px] top-[1167px] w-[750px]">
+          사진 출처·검증 상태·제공 범위, 서류 확인 상태(확인 주체·일자·범위), 가격 변동 이력을 상세에서 제공 — 연락 전에 스스로 판단
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[1249.5px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[48px] top-[1260px] whitespace-nowrap">
+          02
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[172.5px] not-italic text-[#0b0b0b] text-[21px] top-[1264.5px] w-[390px]">
+          탐색·필터 정밀도 향상
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[600px] not-italic text-[#333] text-[13.5px] top-[1264.5px] w-[750px]">
+          서류 확인 상태 필터, 지역별 실시간 매물 수, 주변 시세 대비 가격 인디케이터로 원하는 매물을 더 빠르게
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[1347px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[48px] top-[1357.5px] whitespace-nowrap">
+          03
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[172.5px] not-italic text-[#0b0b0b] text-[21px] top-[1362px] w-[390px]">
+          중개사 신뢰 시각화
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[600px] not-italic text-[#333] text-[13.5px] top-[1362px] w-[750px]">
+          인앱 채팅과 질문 템플릿(가정)으로 첫 연락의 심리적 장벽 낮추기. 응답률 노출은 설문 근거 부족으로 보조 정보로 하향(05 참고)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[1462.5px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[15px] top-[1481.25px] w-[1320px] whitespace-pre-wrap">핵심 KPI  ·  상세 진입자 중 첫 문의를 실제 전송한 사용자 비율. 유저 경험 개선과 비즈니스 임팩트가 같은 방향을 가리키는 지점에서 설계</p>
+      </div></div></div></section>
+</div>
+<div class="jang j3">
+<section class="sec" style="background:#ffffff" aria-label="03 users"><div class="wrap" data-h="1488.69"><div class="sc" style="width:1440px;height:1488.69px"><div class="relative bg-white h-[1488.69px] overflow-clip w-[1440px]" data-name="03 users">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          03 · USERS
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          USERS.
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[750px] not-italic text-[#0b0b0b] text-[15px] top-[142.5px] w-[630px]">나이·직업이 아니라 이용 경험·탐색 상황·연락 장벽(행동)을 기준으로 4개 유형으로 나눴다(조사 전 가설). 주 타깃은 "안전 확인 탐색형"과 "시간 절약 탐색형"이다.</p>
+        <div class="absolute bg-[#efefef] h-[300px] left-[60px] top-[330px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[81px] not-italic text-[#7a7a7a] text-[12px] top-[351px] whitespace-nowrap">
+          TYPE 01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[81px] not-italic text-[#0b0b0b] text-[21px] top-[381px] w-[277.5px]">
+          앱 미사용 탐색형
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[81px] not-italic text-[#444] text-[12px] top-[420px] w-[277.5px]">
+          탐색 방식 · 발품·지인 의존
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[81px] not-italic text-[#0b0b0b] text-[13.5px] top-[465px] w-[277.5px]">
+          대학교 입학 첫 자취 준비생
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[81px] not-italic text-[#444] text-[12px] top-[537px] w-[277.5px]">
+          부동산 앱을 모르거나 발품으로 방을 구하는 사람. 앱 자체를 모름 → 마케팅 영역
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[300px] left-[390px] top-[330px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[411px] not-italic text-[#cfcfcf] text-[12px] top-[351px] whitespace-nowrap">
+          TYPE 02
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[607.5px] not-italic text-[12px] text-white top-[351px] whitespace-nowrap">
+          MAIN TARGET
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[411px] not-italic text-[21px] text-white top-[381px] w-[277.5px]">
+          안전 확인 탐색형
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[411px] not-italic text-[#cfcfcf] text-[12px] top-[420px] w-[277.5px]">
+          탐색 방식 · 다방·피터팬 비교
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[411px] not-italic text-[13.5px] text-white top-[465px] w-[277.5px]">
+          취준생 · 안전 정보를 확인하기 어려운 탐색자
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[411px] not-italic text-[#cfcfcf] text-[12px] top-[537px] w-[277.5px]">
+          다방·피터팬 동시 사용. 싼 방이 안전한지 불안해 연락을 포기한다
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[300px] left-[720px] top-[330px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[741px] not-italic text-[#cfcfcf] text-[12px] top-[351px] whitespace-nowrap">
+          TYPE 03
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[937.5px] not-italic text-[12px] text-white top-[351px] whitespace-nowrap">
+          MAIN TARGET
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[741px] not-italic text-[21px] text-white top-[381px] w-[277.5px]">
+          시간 절약 탐색형
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[741px] not-italic text-[#cfcfcf] text-[12px] top-[420px] w-[277.5px]">
+          탐색 방식 · 다방·직방 비교, 짧은 시간에 판단
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[741px] not-italic text-[13.5px] text-white top-[465px] w-[277.5px]">
+          사회초년생 · 짧은 시간에 실제 상태를 판단하려는 탐색자
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[741px] not-italic text-[#cfcfcf] text-[12px] top-[537px] w-[277.5px]">
+          다방·직방 동시 사용. 시간 낭비가 두려워 연락을 포기한다
+        </p>
+        <div class="absolute bg-[#efefef] h-[300px] left-[1050px] top-[330px] w-[315px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1071px] not-italic text-[#7a7a7a] text-[12px] top-[351px] whitespace-nowrap">
+          TYPE 04
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[1071px] not-italic text-[#0b0b0b] text-[21px] top-[381px] w-[277.5px]">
+          반복 이용형
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1071px] not-italic text-[#444] text-[12px] top-[420px] w-[277.5px]">
+          탐색 방식 · 이사 시즌마다 다방부터 확인
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1071px] not-italic text-[#0b0b0b] text-[13.5px] top-[465px] w-[277.5px]">
+          이전 이용 경험으로 앱을 고르는 사용자
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1071px] not-italic text-[#444] text-[12px] top-[537px] w-[277.5px]">
+          이사 시즌마다 다방부터 연다. 허위매물에 한 번 걸리면 바로 직방으로 이동
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[60px] top-[690px] tracking-[-7.8px] whitespace-nowrap">
+          PERSONA
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[375px] not-italic text-[#7a7a7a] text-[13.5px] top-[721.5px] whitespace-nowrap">
+          가설 기반 · 조사 전 작성
+        </p>
+        <div class="absolute bg-[#0b0b0b] left-[60px] size-[127.5px] top-[787.5px]" data-name="Rectangle"></div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pr leading-none left-[123.75px] not-italic text-[75px] text-center text-white top-[813.75px] w-[127.5px]">
+          이
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[210px] not-italic text-[#0b0b0b] text-[34.5px] top-[789px] whitespace-nowrap">
+          이지은
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[210px] not-italic text-[#7a7a7a] text-[12px] top-[838.5px] w-[480px] whitespace-pre-wrap">24세 · 여성  ·  취업 준비 중 · 지방 → 서울 상경 예정</p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[937.5px] w-[615px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[955.5px] whitespace-nowrap">
+          예산
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[142.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[954px] whitespace-nowrap">
+          보증금 1000 / 월세 60만원 이하
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[984px] whitespace-nowrap">
+          사용 앱
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[142.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[982.5px] whitespace-nowrap">
+          다방 · 피터팬 동시 사용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1012.5px] whitespace-nowrap">
+          이사 이유
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[142.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[1011px] whitespace-nowrap">
+          취업 준비를 위한 서울 상경
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1050px] whitespace-nowrap">
+          목표
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[13.5px] top-[1068px] w-[615px]">
+          저렴하면서도 위반 여부 등 확인할 정보가 충분한 원룸을 찾아, 안심하고 중개사에게 연락하고 싶다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1132.5px] whitespace-nowrap">
+          행동 패턴 (가정 · 조사 전 작성)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[1152px] w-[615px] whitespace-pre-wrap">•  비교 탐색에 시간을 들인다</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[1176px] w-[615px] whitespace-pre-wrap">•  다방과 피터팬을 동시에 열어 같은 조건으로 비교한다</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[1200px] w-[615px] whitespace-pre-wrap">•  싼 매물일수록 숨겨진 문제가 있을지 의심한다</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1237.5px] whitespace-nowrap">
+          PAIN POINT
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[13.5px] top-[1255.5px] w-[615px]">
+          확인할 방법이 없어서 결국 연락을 포기하고 다른 매물을 찾는다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[112.5px] left-[60px] top-[1312.5px] w-[615px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[81px] not-italic text-[#cfcfcf] text-[12px] top-[1332px] w-[573px] whitespace-pre-wrap">막히는 플로우  Step 03 필터 · Step 06 안심 정보 — 확인 방법 없음</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[81px] not-italic text-[12px] text-white top-[1380px] w-[573px]">
+          → 전세보증보험 필터, 서류 확인 상태·용어 툴팁·방문 전 확인 항목
+        </p>
+        <div class="absolute bg-[#0b0b0b] left-[720px] size-[127.5px] top-[787.5px]" data-name="Rectangle"></div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pr leading-none left-[783.75px] not-italic text-[75px] text-center text-white top-[813.75px] w-[127.5px]">
+          박
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[870px] not-italic text-[#0b0b0b] text-[34.5px] top-[789px] whitespace-nowrap">
+          박민준
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[870px] not-italic text-[#7a7a7a] text-[12px] top-[838.5px] w-[480px] whitespace-pre-wrap">27세 · 남성  ·  직장인 1년차 · 서울 고시원 거주 중</p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[720px] top-[937.5px] w-[615px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[955.5px] whitespace-nowrap">
+          예산
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[802.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[954px] whitespace-nowrap">
+          보증금 500 / 월세 40만원 이하
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[984px] whitespace-nowrap">
+          사용 앱
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[802.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[982.5px] whitespace-nowrap">
+          다방 · 직방 동시 사용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[1012.5px] whitespace-nowrap">
+          이사 이유
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[802.5px] not-italic text-[#0b0b0b] text-[13.5px] top-[1011px] whitespace-nowrap">
+          첫 월급으로 제대로 된 방으로 이사
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[1050px] whitespace-nowrap">
+          목표
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[13.5px] top-[1068px] w-[615px]">
+          사진이 실제와 같고 연락하면 바로 응답해주는 믿을 수 있는 매물을 빠르게 찾고 싶다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[1132.5px] whitespace-nowrap">
+          행동 패턴 (가정 · 조사 전 작성)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[12px] top-[1152px] w-[615px] whitespace-pre-wrap">•  짧은 시간에 빠르게 탐색한다</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[12px] top-[1176px] w-[615px] whitespace-pre-wrap">•  직장 근처 교통 중심으로 필터를 설정한다</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[12px] top-[1200px] w-[615px] whitespace-pre-wrap">•  사진이 예쁜 매물이 끌리지만 실제와 다를까 망설인다</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[1237.5px] whitespace-nowrap">
+          PAIN POINT
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[13.5px] top-[1255.5px] w-[615px]">
+          광각 사진을 믿고 방문했다가 실망한 경험 — 한 번의 헛걸음도 아깝다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[112.5px] left-[720px] top-[1312.5px] w-[615px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[741px] not-italic text-[#cfcfcf] text-[12px] top-[1332px] w-[573px] whitespace-pre-wrap">막히는 플로우  Step 05 매물 상세 · Step 07 중개사 확인 — 사진 신뢰 불가, 응답 여부 모름</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[741px] not-italic text-[12px] text-white top-[1380px] w-[573px]">
+          → 사진 출처·검증 상태, 서류 확인 상태, 응답률·응답 시간, 인앱 채팅 강화
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j4">
+<section class="sec" style="background:#0b0b0b" aria-label="04 survey"><div class="wrap" data-h="1766.19"><div class="sc" style="width:1440px;height:1766.19px"><div class="relative bg-[#0b0b0b] h-[1766.19px] overflow-clip w-[1440px]" data-name="04 survey">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[12px] text-white top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[12px] text-right text-white top-[39px] w-[315px]">
+          04 · SURVEY
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[165px] text-white top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          SURVEY.
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[750px] not-italic text-[15px] text-white top-[142.5px] w-[630px]">
+          스크리닝(최근 원룸 탐색 경험자)을 통과한 13명을 유효 응답으로 분석(23명 응답, 통과율 57%). 소규모 표본이라 방향성 근거로만 쓴다. 응답은 구글폼 설문으로 수집했다.
+        </p>
+        <div class="absolute bg-white h-[1.5px] left-[60px] top-[352.5px] w-[300px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[112.5px] text-white top-[367.5px] whitespace-nowrap f-an">
+          23
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[63px] not-italic text-[#cfcfcf] text-[12px] top-[510px] whitespace-nowrap">
+          총 응답
+        </p>
+        <div class="absolute bg-white h-[1.5px] left-[390px] top-[352.5px] w-[300px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[390px] not-italic text-[112.5px] text-white top-[367.5px] whitespace-nowrap f-an">
+          13
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[393px] not-italic text-[#cfcfcf] text-[12px] top-[510px] whitespace-nowrap">
+          유효 응답
+        </p>
+        <div class="absolute bg-white h-[1.5px] left-[720px] top-[352.5px] w-[300px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[720px] not-italic text-[112.5px] text-white top-[367.5px] whitespace-nowrap f-an">
+          57%
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[723px] not-italic text-[#cfcfcf] text-[12px] top-[510px] whitespace-nowrap">
+          스크리닝 통과율
+        </p>
+        <div class="absolute bg-white h-[1.5px] left-[1050px] top-[352.5px] w-[300px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[1050px] not-italic text-[112.5px] text-white top-[367.5px] whitespace-nowrap f-an">
+          100%
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1053px] not-italic text-[#cfcfcf] text-[12px] top-[510px] whitespace-nowrap">
+          연락 포기 경험률
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[48px] text-white top-[600px] whitespace-nowrap">
+          Q15
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[172.5px] not-italic text-[#cfcfcf] text-[13.5px] top-[616.5px] whitespace-nowrap">
+          가장 불편했던 점 — 불편 순위 확인 (복수 응답, n=13)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[34.5px] text-white top-[684px] whitespace-nowrap">
+          1
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[112.5px] not-italic text-[15px] text-white top-[690px] w-[390px]">
+          사진만 보고 실제 상태를 믿기 어려웠다
+        </p>
+        <div class="absolute bg-[#2a2a2a] h-[27px] left-[525px] top-[688.5px] w-[570px]" data-name="Rectangle"></div>
+        <div class="absolute bg-white h-[27px] left-[525px] top-[688.5px] w-[438px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[973.5px] not-italic text-[30px] text-white top-[684px] whitespace-nowrap">
+          76.9%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1125px] not-italic text-[#cfcfcf] text-[12px] top-[693px] w-[255px]">
+          10명 · PP 매물 신뢰
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[34.5px] text-white top-[750px] whitespace-nowrap">
+          2
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[112.5px] not-italic text-[15px] text-white top-[756px] w-[390px]">
+          법적으로 문제없는지 확인할 방법이 없었다
+        </p>
+        <div class="absolute bg-[#2a2a2a] h-[27px] left-[525px] top-[754.5px] w-[570px]" data-name="Rectangle"></div>
+        <div class="absolute bg-white h-[27px] left-[525px] top-[754.5px] w-[350.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[885.75px] not-italic text-[30px] text-white top-[750px] whitespace-nowrap">
+          61.5%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1125px] not-italic text-[#cfcfcf] text-[12px] top-[759px] w-[255px]">
+          8명 · PP 위반건축물
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[34.5px] text-white top-[816px] whitespace-nowrap">
+          3
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[112.5px] not-italic text-[15px] text-white top-[822px] w-[390px]">
+          중개사에게 연락하기가 부담스러웠다
+        </p>
+        <div class="absolute bg-[#2a2a2a] h-[27px] left-[525px] top-[820.5px] w-[570px]" data-name="Rectangle"></div>
+        <div class="absolute bg-white h-[27px] left-[525px] top-[820.5px] w-[175.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[711px] not-italic text-[30px] text-white top-[816px] whitespace-nowrap">
+          30.8%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1125px] not-italic text-[#cfcfcf] text-[12px] top-[825px] w-[255px]">
+          4명 · 연락 허들
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[34.5px] text-white top-[882px] whitespace-nowrap">
+          4
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[112.5px] not-italic text-[15px] text-white top-[888px] w-[390px]">
+          원하는 조건으로 매물 걸러내기 어려웠다
+        </p>
+        <div class="absolute bg-[#2a2a2a] h-[27px] left-[525px] top-[886.5px] w-[570px]" data-name="Rectangle"></div>
+        <div class="absolute bg-white h-[27px] left-[525px] top-[886.5px] w-[132px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[667.5px] not-italic text-[30px] text-white top-[882px] whitespace-nowrap">
+          23.1%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1125px] not-italic text-[#cfcfcf] text-[12px] top-[891px] w-[255px]">
+          3명 · PP 탐색 효율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[34.5px] text-white top-[948px] whitespace-nowrap">
+          5
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[112.5px] not-italic text-[15px] text-white top-[954px] w-[390px]">
+          중개사 응답이 없거나 늦었다
+        </p>
+        <div class="absolute bg-[#2a2a2a] h-[27px] left-[525px] top-[952.5px] w-[570px]" data-name="Rectangle"></div>
+        <div class="absolute bg-white h-[27px] left-[525px] top-[952.5px] w-[44.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[579.75px] not-italic text-[30px] text-white top-[948px] whitespace-nowrap">
+          7.7%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1125px] not-italic text-[#cfcfcf] text-[12px] top-[957px] w-[255px]">
+          1명 · 연락 후 문제
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[24px] text-white top-[1050px] whitespace-nowrap">
+          설문 결과 요약
+        </p>
+        <div class="absolute bg-white h-[180px] left-[60px] top-[1117.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[82.5px] not-italic text-[#444] text-[12px] top-[1137px] w-[270px]">
+          Q9 사진 신뢰도 평균
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[82.5px] not-italic text-[#0b0b0b] text-[60px] top-[1174.5px] whitespace-nowrap">
+          2.77
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[195.75px] not-italic text-[#0b0b0b] text-[18px] top-[1195.5px] whitespace-nowrap">
+          / 5.0
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[85.5px] not-italic text-[#444] text-[12px] top-[1249.5px] w-[375px]">
+          5점 응답 0명
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[396.75px] rounded-[75px] top-[1135.5px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[407.25px] not-italic text-[#0b0b0b] text-[12px] top-[1140px] whitespace-nowrap">
+          평균 점수
+        </p>
+        <div class="absolute bg-[#1b1b1b] h-[180px] left-[510px] top-[1117.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[532.5px] not-italic text-[#cfcfcf] text-[12px] top-[1137px] w-[270px]">
+          Q10 헛걸음 경험 (1회 이상)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[532.5px] not-italic text-[60px] text-white top-[1174.5px] whitespace-nowrap">
+          61.5%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[699.75px] not-italic text-[18px] text-white top-[1195.5px] whitespace-nowrap">
+          8명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[535.5px] not-italic text-[#cfcfcf] text-[12px] top-[1249.5px] w-[375px]">
+          사진·설명과 달라 허탕
+        </p>
+        <div class="absolute border-[1.5px] border-solid border-white h-[28.5px] left-[833.25px] rounded-[75px] top-[1135.5px] w-[81.75px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[843.75px] not-italic text-[12px] text-white top-[1140px] whitespace-nowrap">
+          표본 내 다수
+        </p>
+        <div class="absolute bg-white h-[180px] left-[960px] top-[1117.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#444] text-[12px] top-[1137px] w-[270px]">
+          Q11 위반건축물 불안 경험
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[982.5px] not-italic text-[#0b0b0b] text-[60px] top-[1174.5px] whitespace-nowrap">
+          61.5%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1149.75px] not-italic text-[#0b0b0b] text-[18px] top-[1195.5px] whitespace-nowrap">
+          8명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[985.5px] not-italic text-[#444] text-[12px] top-[1249.5px] w-[375px]">
+          자주 + 가끔 합산
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[1283.25px] rounded-[75px] top-[1135.5px] w-[81.75px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1293.75px] not-italic text-[#0b0b0b] text-[12px] top-[1140px] whitespace-nowrap">
+          표본 내 다수
+        </p>
+        <div class="absolute bg-[#1b1b1b] h-[180px] left-[60px] top-[1320px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[82.5px] not-italic text-[#cfcfcf] text-[12px] top-[1339.5px] w-[270px]">
+          Q12 중개사에게 직접 문의 (우회)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[82.5px] not-italic text-[60px] text-white top-[1377px] whitespace-nowrap">
+          46.2%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[259.5px] not-italic text-[18px] text-white top-[1398px] whitespace-nowrap">
+          6명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[85.5px] not-italic text-[#cfcfcf] text-[12px] top-[1452px] w-[375px]">
+          방법 모름 30.8%
+        </p>
+        <div class="absolute border-[1.5px] border-solid border-white h-[28.5px] left-[396.75px] rounded-[75px] top-[1338px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[407.25px] not-italic text-[12px] text-white top-[1342.5px] whitespace-nowrap">
+          신규 발견
+        </p>
+        <div class="absolute bg-white h-[180px] left-[510px] top-[1320px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[532.5px] not-italic text-[#444] text-[12px] top-[1339.5px] w-[270px]">
+          Q8 시세 비교 필터 수요 1위
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[532.5px] not-italic text-[#0b0b0b] text-[60px] top-[1377px] whitespace-nowrap">
+          69.2%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[709.5px] not-italic text-[#0b0b0b] text-[18px] top-[1398px] whitespace-nowrap">
+          9명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[535.5px] not-italic text-[#444] text-[12px] top-[1452px] w-[375px]">
+          라이프스타일 필터는 23%
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[846.75px] rounded-[75px] top-[1338px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[857.25px] not-italic text-[#0b0b0b] text-[12px] top-[1342.5px] whitespace-nowrap">
+          신규 발견
+        </p>
+        <div class="absolute bg-[#1b1b1b] h-[180px] left-[960px] top-[1320px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#cfcfcf] text-[12px] top-[1339.5px] w-[270px]">
+          Q8 전세보증보험 필터 수요 2위
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[982.5px] not-italic text-[60px] text-white top-[1377px] whitespace-nowrap">
+          53.8%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1159.5px] not-italic text-[18px] text-white top-[1398px] whitespace-nowrap">
+          7명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[985.5px] not-italic text-[#cfcfcf] text-[12px] top-[1452px] w-[375px]">
+          탐색 단계에서 확인된 정보로 1차 선별
+        </p>
+        <div class="absolute border-[1.5px] border-solid border-white h-[28.5px] left-[1283.25px] rounded-[75px] top-[1338px] w-[81.75px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1293.75px] not-italic text-[12px] text-white top-[1342.5px] whitespace-nowrap">
+          표본 내 과반
+        </p>
+        <div class="absolute bg-white h-[180px] left-[60px] top-[1522.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[82.5px] not-italic text-[#444] text-[12px] top-[1542px] w-[270px]">
+          Q13 인앱 채팅 선호
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[82.5px] not-italic text-[#0b0b0b] text-[60px] top-[1579.5px] whitespace-nowrap">
+          46.2%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[259.5px] not-italic text-[#0b0b0b] text-[18px] top-[1600.5px] whitespace-nowrap">
+          6명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[85.5px] not-italic text-[#444] text-[12px] top-[1654.5px] w-[375px]">
+          전화 선택 7.7% · 1명
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[383.25px] rounded-[75px] top-[1540.5px] w-[81.75px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[393.75px] not-italic text-[#0b0b0b] text-[12px] top-[1545px] whitespace-nowrap">
+          표본 내 다수
+        </p>
+        <div class="absolute bg-[#1b1b1b] h-[180px] left-[510px] top-[1522.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[532.5px] not-italic text-[#cfcfcf] text-[12px] top-[1542px] w-[270px]">
+          Q7 탐색 어려움 평균
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[532.5px] not-italic text-[60px] text-white top-[1579.5px] whitespace-nowrap">
+          3.08
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[645.75px] not-italic text-[18px] text-white top-[1600.5px] whitespace-nowrap">
+          / 5.0
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[535.5px] not-italic text-[#cfcfcf] text-[12px] top-[1654.5px] w-[375px]">
+          다른 PP 대비 체감 낮음
+        </p>
+        <div class="absolute border-[1.5px] border-solid border-white h-[28.5px] left-[846.75px] rounded-[75px] top-[1540.5px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[857.25px] not-italic text-[12px] text-white top-[1545px] whitespace-nowrap">
+          평균 점수
+        </p>
+        <div class="absolute bg-white h-[180px] left-[960px] top-[1522.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#444] text-[12px] top-[1542px] w-[270px]">
+          Q14 중개사 무응답 경험
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[982.5px] not-italic text-[#0b0b0b] text-[60px] top-[1579.5px] whitespace-nowrap">
+          38.5%
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1159.5px] not-italic text-[#0b0b0b] text-[18px] top-[1600.5px] whitespace-nowrap">
+          5명
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[985.5px] not-italic text-[#444] text-[12px] top-[1654.5px] w-[375px]">
+          Q6 선택 0명 — 이번 표본에서 근거 부족
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[1285.5px] rounded-[75px] top-[1540.5px] w-[79.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1296px] not-italic text-[#0b0b0b] text-[12px] top-[1545px] whitespace-nowrap">
+          후순위 조정
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j5">
+<section class="sec" style="background:#ffffff" aria-label="05 judgment"><div class="wrap" data-h="1428.69"><div class="sc" style="width:1440px;height:1428.69px"><div class="relative bg-white h-[1428.69px] overflow-clip w-[1440px]" data-name="05 judgment">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          05 · WHAT CHANGED
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          WHAT CHANGED.
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[15px] top-[315px] w-[750px]">
+          초기 생각 → 설문 근거 → 바뀐 판단 → 설계를 한 표로 정리했다. 설문은 n=13 표본이라 방향성 근거로만 쓴다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[405px] whitespace-nowrap">
+          주제
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[405px] whitespace-nowrap">
+          초기 생각
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[442.5px] not-italic text-[#7a7a7a] text-[12px] top-[405px] whitespace-nowrap">
+          설문 근거 (n=13)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[817.5px] not-italic text-[#7a7a7a] text-[12px] top-[405px] whitespace-nowrap">
+          바뀐 판단
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1132.5px] not-italic text-[#7a7a7a] text-[12px] top-[405px] whitespace-nowrap">
+          설계
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[3px] left-[60px] top-[435px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[462px] w-[142.5px]">
+          매물 정보 신뢰
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[462px] w-[195px]">
+          3개 Pain Point 중 하나. 탐색 효율이 먼저
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[442.5px] not-italic text-[#333] text-[12px] top-[462px] w-[337.5px]">
+          불편 1위 76.9%(10/13) · 사진 신뢰도 평균 2.77/5 · 헛걸음 경험 61.5%(8/13)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[124.5px] left-[805.5px] top-[451.5px] w-[312px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[817.5px] not-italic text-[13.5px] text-white top-[462px] w-[282px]">
+          1순위 핵심 문제로 상향
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1132.5px] not-italic text-[#333] text-[12px] top-[462px] w-[232.5px]">
+          사진 출처·검증 상태·제공 범위를 구분해 표시
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[585px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[597px] w-[142.5px]">
+          위반건축물·안심 정보
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[597px] w-[195px]">
+          확인할 방법이 없어 연락을 포기한다
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[442.5px] not-italic text-[#333] text-[12px] top-[597px] w-[337.5px]">
+          불편 2위 61.5%(8/13) · 중개사에게 직접 문의 46.2%(6/13) · 방법 모름 30.8%(4/13)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[124.5px] left-[805.5px] top-[586.5px] w-[312px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[817.5px] not-italic text-[13.5px] text-white top-[597px] w-[282px]">
+          우회하던 확인을 앱 안으로 옮기되, 안전을 보증하지 않고 확인 상태·범위를 보여준다
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1132.5px] not-italic text-[#333] text-[12px] top-[597px] w-[232.5px]">
+          서류 확인 상태(주체·일자·범위) + 방문 전 확인·문의 항목
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[720px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[732px] w-[142.5px]">
+          탐색 효율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[732px] w-[195px]">
+          라이프스타일 필터로 탐색 완료율을 높인다 (1순위)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[442.5px] not-italic text-[#333] text-[12px] top-[732px] w-[337.5px]">
+          불편 4위 23.1%(3/13) · 탐색 어려움 평균 3.08/5 · 시세 비교 수요 69.2%(9/13) · 보증보험 필터 53.8%(7/13)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[124.5px] left-[805.5px] top-[721.5px] w-[312px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[817.5px] not-italic text-[13.5px] text-white top-[732px] w-[282px]">
+          3순위로 하향. 필터는 시세 비교·보증보험 중심으로
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1132.5px] not-italic text-[#333] text-[12px] top-[732px] w-[232.5px]">
+          서류 확인 필터 · 시세 비교 인디케이터
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[855px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[867px] w-[142.5px]">
+          연락 방식
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[867px] w-[195px]">
+          인앱 채팅은 보조 수단
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[442.5px] not-italic text-[#333] text-[12px] top-[867px] w-[337.5px]">
+          인앱 채팅 선택 46.2%(6/13) · 전화 선택 7.7%(1/13) · 전화 부담 46.2%(Q6)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[124.5px] left-[805.5px] top-[856.5px] w-[312px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[817.5px] not-italic text-[13.5px] text-white top-[867px] w-[282px]">
+          채팅을 기본 연락 수단으로 격상. 첫 문의 작성 부담은 가정으로 둠
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1132.5px] not-italic text-[#333] text-[12px] top-[867px] w-[232.5px]">
+          채팅 CTA 우선 + 질문 템플릿(가정) · 전화는 보조 아이콘
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[990px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[1002px] w-[142.5px]">
+          중개사 응답
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[217.5px] not-italic text-[#7a7a7a] text-[12px] top-[1002px] w-[195px]">
+          응답률·활동 이력이 연락 포기의 원인
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[442.5px] not-italic text-[#333] text-[12px] top-[1002px] w-[337.5px]">
+          Q6에서 선택 0명. 무응답 경험은 있으나(Q14 38.5%) 포기 이유로는 나타나지 않음
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[124.5px] left-[805.5px] top-[991.5px] w-[312px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[817.5px] not-italic text-[13.5px] text-white top-[1002px] w-[282px]">
+          이번 표본에서 근거 부족 → 후순위
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1132.5px] not-italic text-[#333] text-[12px] top-[1002px] w-[232.5px]">
+          응답률은 보조 정보로 노출
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1125px] w-[1320px]" data-name="Rectangle"></div>
+        <div class="absolute bg-[#efefef] h-[195px] left-[60px] top-[1170px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#7a7a7a] text-[12px] top-[1192.5px] whitespace-nowrap">
+          설계 원칙
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[87px] not-italic text-[#0b0b0b] text-[13.5px] top-[1218.75px] w-[1267.5px]">매물 수 부족은 UX로 풀 수 없는 공급 문제라 "있는 매물 안에서 원하는 것을 찾는 과정"에 집중한다. 위반건축물은 서류로 모두 확인되지 않으므로(적발된 사항만 대장에 기록) "걸러내기"가 아니라 "유저가 확인 범위를 알고 스스로 판단하도록 돕기"를 목표로 한다. 효과는 07의 사용성 테스트로 확인한다.</p>
+      </div></div></div></section>
+</div>
+<div class="jang j6">
+<section class="sec" style="background:#efefef" aria-label="06 scenario"><div class="wrap" data-h="1496.19"><div class="sc" style="width:1440px;height:1496.19px"><div class="relative bg-[#efefef] h-[1496.19px] overflow-clip w-[1440px]" data-name="06 scenario">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          06 · SCENARIO
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          SCENARIO.
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[750px] not-italic text-[#0b0b0b] text-[15px] top-[142.5px] w-[630px]">
+          홈에서 중개사 연락까지의 흐름. 단계를 묶어 이름을 줄이고 핵심 확인 구간을 중심으로 재구성했다. 클릭 수·완료 시간 감소는 아직 측정 전이다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[352.5px] whitespace-nowrap">
+          V1 — 8 STAGES (가설 기반)
+        </p>
+        <div class="absolute bg-[#7a7a7a] h-[1.5px] left-[60px] top-[405px] w-[1320px]" data-name="Rectangle"></div>
+        <div class="absolute left-[60px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 01
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          앱 진입 · 거래 유형
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          제외
+        </p>
+        <div class="absolute left-[225px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[225px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 02
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[225px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          지역 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[225px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          제외
+        </p>
+        <div class="absolute left-[390px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[390px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 03
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[390px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          필터 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[390px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          개선
+        </p>
+        <div class="absolute left-[555px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[555px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 04
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[555px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          매물 리스트 탐색
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[555px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          개선
+        </p>
+        <div class="absolute left-[720px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 05
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[720px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          매물 상세 확인
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          개선
+        </p>
+        <div class="absolute left-[885px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[885px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 06
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[885px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          안심 정보 확인
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[885px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          핵심
+        </p>
+        <div class="absolute left-[1050px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1050px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 07
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1050px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          중개사 신뢰 확인
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1050px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          개선
+        </p>
+        <div class="absolute left-[1215px] size-[15px] top-[397.5px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/1fda5.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1215px] not-italic text-[#7a7a7a] text-[12px] top-[424.5px] whitespace-nowrap">
+          Step 08
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1215px] not-italic text-[#444] text-[13.5px] top-[444px] w-[150px]">
+          중개사 연락
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1215px] not-italic text-[#7a7a7a] text-[12px] top-[487.5px] whitespace-nowrap">
+          목적
+        </p>
+        <div class="absolute h-[67.5px] left-[709.57px] top-[540px] w-[20.85px]" data-name="Vector">
+          <div class="absolute inset-[-3.33%_-10.79%]">
+            <img alt="" class="block max-w-none size-full" src="img/358fe.svg">
+          </div>
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[750px] not-italic text-[#0b0b0b] text-[13.5px] top-[558.75px] whitespace-nowrap">
+          설문 결과 반영 (Q7 · Q8 · Q10 · Q12 · Q13 · Q15)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[637.5px] whitespace-nowrap">
+          V2 — 6 STAGES (설문 결과 반영)
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[697.5px] w-[1320px]" data-name="Rectangle"></div>
+        <div class="absolute left-[60px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          앱 진입 · 거래 유형
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[60px] rounded-[75px] top-[840px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[70.5px] not-italic text-[#0b0b0b] text-[12px] top-[844.5px] whitespace-nowrap">
+          변경 없음
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[60px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          현재 구조에서 문제가 크지 않아 개선 범위에서 제외.
+        </p>
+        <div class="absolute left-[281.25px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[281.25px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 02
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[281.25px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          지역 · 필터 설정
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[281.25px] rounded-[75px] top-[840px] w-[79.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[291.75px] not-italic text-[#0b0b0b] text-[12px] top-[844.5px] whitespace-nowrap">
+          필터 재조정
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[281.25px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          라이프스타일 필터 중심에서 시세 대비 가격 비교(69.2%)·전세보증보험(53.8%) 필터 중심으로.
+        </p>
+        <div class="absolute left-[502.5px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[502.5px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 03
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[502.5px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          매물 리스트 · 상세
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[502.5px] rounded-[75px] top-[840px] w-[79.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[513px] not-italic text-[#0b0b0b] text-[12px] top-[844.5px] whitespace-nowrap">
+          최우선 개선
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[502.5px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          불편 1위 76.9%(표본) 구간. 사진 출처·검증 상태, 서류 확인 상태, 허위매물 신고 접근성↑.
+        </p>
+        <div class="absolute left-[723.75px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[723.75px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 04
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[723.75px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          안심 정보 확인
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[28.5px] left-[723.75px] rounded-[75px] top-[840px] w-[97.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[734.25px] not-italic text-[12px] text-white top-[844.5px] whitespace-nowrap">
+          NEW 핵심 구간
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[723.75px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          우회하던 확인 행동(46.2%)을 앱 안으로. 서류 확인 상태·[?] 툴팁·방문 전 확인·문의 항목.
+        </p>
+        <div class="absolute left-[945px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[945px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 05
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[945px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          중개사 신뢰 확인
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[945px] rounded-[75px] top-[840px] w-[90px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[955.5px] not-italic text-[#0b0b0b] text-[12px] top-[844.5px] whitespace-nowrap">
+          우선순위 하향
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[945px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          Q6 0명으로 이번 표본에서 우선 근거가 부족해 후순위로 조정. 응답률·활동 이력은 보조 참고 정보로.
+        </p>
+        <div class="absolute left-[1166.25px] size-[19.5px] top-[687.75px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/b09c8.svg">
+        </div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[1166.25px] not-italic text-[#0b0b0b] text-[34.5px] top-[727.5px] whitespace-nowrap">
+          STAGE 06
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[1166.25px] not-italic text-[#0b0b0b] text-[18px] top-[780px] w-[202.5px]">
+          중개사 연락
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[28.5px] left-[1166.25px] rounded-[75px] top-[840px] w-[68.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1176.75px] not-italic text-[#0b0b0b] text-[12px] top-[844.5px] whitespace-nowrap">
+          채팅 격상
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1166.25px] not-italic text-[#333] text-[12px] top-[885px] w-[198.75px]">
+          전화 선택 7.7%(n=13). 인앱 채팅을 화면 최상단 기본 수단으로, 전화는 보조 옵션으로 하향.
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[24px] top-[1125px] whitespace-nowrap">Step 04 안심 정보 — 방문 전 확인·문의 항목 &amp; 용어 툴팁</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1164px] whitespace-nowrap">
+          법적 판단이 아닌 확인 안내
+        </p>
+        <div class="absolute bg-white h-[225px] left-[60px] top-[1207.5px] w-[251.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[78px] not-italic text-[#0b0b0b] text-[18px] top-[1227px] w-[217.5px]">
+          건물 외벽 덧붙인 구조물
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[78px] not-italic text-[#333] text-[12px] top-[1305px] w-[217.5px]">
+          외관이 도면·사진과 다른지 확인해 보세요
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[78px] top-[1380px] w-[217.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[78px] not-italic text-[#7a7a7a] text-[12px] top-[1392px] w-[217.5px]">
+          외관 사진 · 방문 시 육안
+        </p>
+        <div class="absolute bg-white h-[225px] left-[326.25px] top-[1207.5px] w-[251.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[344.25px] not-italic text-[#0b0b0b] text-[18px] top-[1227px] w-[217.5px]">
+          옥상 옥탑방 여부
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[344.25px] not-italic text-[#333] text-[12px] top-[1305px] w-[217.5px]">
+          옥탑 구조가 서류에 있는지 중개사에게 문의하세요
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[344.25px] top-[1380px] w-[217.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[344.25px] not-italic text-[#7a7a7a] text-[12px] top-[1392px] w-[217.5px]">
+          외관 사진 · 방문 시 육안
+        </p>
+        <div class="absolute bg-white h-[225px] left-[592.5px] top-[1207.5px] w-[251.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[610.5px] not-italic text-[#0b0b0b] text-[18px] top-[1227px] w-[217.5px]">
+          계량기 수 확인
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[610.5px] not-italic text-[#333] text-[12px] top-[1305px] w-[217.5px]">
+          세대 수와 계량기 수가 다르면 중개사에게 문의하세요
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[610.5px] top-[1380px] w-[217.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[610.5px] not-italic text-[#7a7a7a] text-[12px] top-[1392px] w-[217.5px]">
+          방문 시 직접 확인
+        </p>
+        <div class="absolute bg-white h-[225px] left-[858.75px] top-[1207.5px] w-[251.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[876.75px] not-italic text-[#0b0b0b] text-[18px] top-[1227px] w-[217.5px]">
+          건축물대장 도면과 실제 구조
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[876.75px] not-italic text-[#333] text-[12px] top-[1305px] w-[217.5px]">
+          도면과 다르면 중개사에게 확인을 요청하세요
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[876.75px] top-[1380px] w-[217.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[876.75px] not-italic text-[#7a7a7a] text-[12px] top-[1392px] w-[217.5px]">
+          정부24 + 방문 시 비교
+        </p>
+        <div class="absolute bg-white h-[225px] left-[1125px] top-[1207.5px] w-[251.25px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[1143px] not-italic text-[#0b0b0b] text-[18px] top-[1227px] w-[217.5px]">
+          전세보증보험 가입 가능 여부
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1143px] not-italic text-[#333] text-[12px] top-[1305px] w-[217.5px]">
+          가입 가능 여부는 보증기관 조회와 중개사 확인이 필요해요
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[1143px] top-[1380px] w-[217.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1143px] not-italic text-[#7a7a7a] text-[12px] top-[1392px] w-[217.5px]">
+          중개사에게 문의 · 법적 판단은 공식 서류 확인 후
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j7">
+<section class="sec" style="background:#efefef" aria-label="07 verify and kpi"><div class="wrap" data-h="2255.19"><div class="sc" style="width:1440px;height:2255.19px"><div class="relative bg-[#efefef] h-[2255.19px] overflow-clip w-[1440px]" data-name="07 verify &amp; kpi">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">07 · VERIFY &amp; KPI</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[150px] top-[97.5px] tracking-[-19.5px] whitespace-nowrap f-an">
+          HOW TO
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[150px] top-[240px] tracking-[-19.5px] whitespace-nowrap f-an">
+          VERIFY.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[750px] not-italic text-[#0b0b0b] text-[15px] top-[142.5px] w-[630px]">
+          지금 실행할 사용성 테스트(검증 계획)와 운영 데이터가 있을 때 측정할 KPI를 분리했다. 아직 테스트 전이라 효과는 확인되지 않았다. 목표치는 근거가 없어 사전 측정 후 설정한다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[450px] whitespace-nowrap">
+          USABILITY TESTS · 검증 계획 (아직 미실시)
+        </p>
+        <div class="absolute bg-white h-[487.5px] left-[60px] top-[487.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[84px] not-italic text-[#0b0b0b] text-[21px] top-[510px] w-[382.5px]">
+          ① 확인·미확인 상태 이해
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[84px] not-italic text-[#7a7a7a] text-[12px] top-[577.5px] whitespace-nowrap">
+          과제
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[84px] not-italic text-[#333] text-[12px] top-[597px] w-[379.5px]">수정 시안 안심 정보 화면을 본 뒤 "무엇이 확인됐고 무엇이 아직 모르는 상태인지"를 말로 설명하게 한다.</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[84px] not-italic text-[#7a7a7a] text-[12px] top-[712.5px] whitespace-nowrap">
+          성공 기준 (잠정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[84px] not-italic text-[#0b0b0b] text-[12px] top-[732px] w-[379.5px]">
+          참가자 대부분이 확인·미확인 항목을 구분해 설명 (예: 5명 중 4명 이상 — 잠정, 파일럿 후 조정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[84px] not-italic text-[#7a7a7a] text-[12px] top-[840px] whitespace-nowrap">
+          실패 시 수정 방향
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[84px] not-italic text-[#333] text-[12px] top-[859.5px] w-[379.5px]">
+          상태 칩 문구·색과 확인 범위 문구를 단순화하고 항목 수를 줄인다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[487.5px] left-[510px] top-[487.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[534px] not-italic text-[21px] text-white top-[510px] w-[382.5px]">
+          ② 과신 여부
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[534px] not-italic text-[#cfcfcf] text-[12px] top-[577.5px] whitespace-nowrap">
+          과제
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[534px] not-italic text-[#cfcfcf] text-[12px] top-[597px] w-[379.5px]">"위반건축물 기록 없음"을 본 뒤 이 매물이 안전하다고 생각하는지 묻고, 추가로 확인할 것을 말하게 한다.</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[534px] not-italic text-[#cfcfcf] text-[12px] top-[712.5px] whitespace-nowrap">
+          성공 기준 (잠정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[534px] not-italic text-[12px] text-white top-[732px] w-[379.5px]">"기록 없음 = 안전 보장"으로 받아들이는 참가자가 소수 (예: 5명 중 1명 이하 — 잠정)</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[534px] not-italic text-[#cfcfcf] text-[12px] top-[840px] whitespace-nowrap">
+          실패 시 수정 방향
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[534px] not-italic text-[#cfcfcf] text-[12px] top-[859.5px] w-[379.5px]">확인 범위 안내를 상단으로 올리고 "기록 없음"을 "대장 기재 없음"으로 바꾼다.</p>
+        <div class="absolute bg-white h-[487.5px] left-[960px] top-[487.5px] w-[427.5px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[984px] not-italic text-[#0b0b0b] text-[21px] top-[510px] w-[382.5px]">
+          ③ 문의 작성 완료·시간
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[984px] not-italic text-[#7a7a7a] text-[12px] top-[577.5px] whitespace-nowrap">
+          과제
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[984px] not-italic text-[#333] text-[12px] top-[597px] w-[379.5px]">
+          1차 시안·수정 시안에서 같은 과제(관심 매물에 첫 문의 보내기)를 순서를 바꿔 수행하고 완료 여부·작성 시간을 기록한다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[984px] not-italic text-[#7a7a7a] text-[12px] top-[712.5px] whitespace-nowrap">
+          성공 기준 (잠정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[984px] not-italic text-[#0b0b0b] text-[12px] top-[732px] w-[379.5px]">
+          수정 시안에서 완료율이 낮아지지 않고 작성 시간이 같거나 짧음 (기준 수치는 파일럿 후 설정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[984px] not-italic text-[#7a7a7a] text-[12px] top-[840px] whitespace-nowrap">
+          실패 시 수정 방향
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[984px] not-italic text-[#333] text-[12px] top-[859.5px] w-[379.5px]">
+          템플릿 수·문구를 조정하고 선택 후 편집 동선을 개선한다.
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1035px] whitespace-nowrap">
+          운영 KPI · 핵심 + 보조(정량)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1065px] whitespace-nowrap">
+          ID
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[150px] not-italic text-[#7a7a7a] text-[12px] top-[1065px] whitespace-nowrap">
+          지표
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[360px] not-italic text-[#7a7a7a] text-[12px] top-[1065px] whitespace-nowrap">
+          측정 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[795px] not-italic text-[#7a7a7a] text-[12px] top-[1065px] whitespace-nowrap">
+          BASELINE → TO-BE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1080px] not-italic text-[#7a7a7a] text-[12px] top-[1065px] whitespace-nowrap">
+          측정 방법
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[1089px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1104px] whitespace-nowrap">
+          K1
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1107px] w-[180px]">
+          첫 문의 전송 비율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1105.5px] w-[405px]">
+          상세 진입 유저 중 첫 문의를 실제 전송한 비율. 채팅은 메시지 전송 완료, 전화는 통화 연결 성립 시 계산(전화 버튼 클릭·상담 완료는 별도 이벤트로 기록해 제외). 프로토타입 시도는 제외
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1105.5px] w-[247.5px]">
+          기준값 사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1105.5px] w-[277.5px]">
+          문의 전송 이벤트 트래킹. 1차 시안·수정 시안 동일 과제 비교 후, 서비스 전환율은 운영 데이터 접근 시 별도 측정
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1182px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1198.5px] whitespace-nowrap">
+          K2
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1201.5px] w-[180px]">
+          안심 정보 확인 후 문의 전환율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1200px] w-[405px]">
+          안심 정보 단계에 진입한 유저 중 이후 첫 문의(K1 기준)를 보낸 비율. 정보 확인 자체의 완료율과는 구분
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1200px] w-[247.5px]">
+          사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1200px] w-[277.5px]">
+          안심 정보 진입 → 첫 문의 전송 퍼널 분석
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1257px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1296px] whitespace-nowrap">
+          운영 KPI · 보조(정성)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1326px] whitespace-nowrap">
+          ID
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[150px] not-italic text-[#7a7a7a] text-[12px] top-[1326px] whitespace-nowrap">
+          지표
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[360px] not-italic text-[#7a7a7a] text-[12px] top-[1326px] whitespace-nowrap">
+          측정 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[795px] not-italic text-[#7a7a7a] text-[12px] top-[1326px] whitespace-nowrap">
+          BASELINE → TO-BE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1080px] not-italic text-[#7a7a7a] text-[12px] top-[1326px] whitespace-nowrap">
+          측정 방법
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[1350px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1365px] whitespace-nowrap">
+          K3
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1368px] w-[180px]">
+          화면 정보 신뢰도(체감)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1366.5px] w-[405px]">
+          화면에 표시된 정보(사진 출처·서류 확인 상태)를 믿고 판단할 수 있다고 느끼는 정도(5점). 실제 방과 사진의 일치 여부는 현장 방문 없이 확인할 수 없어 측정하지 않음
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1366.5px] w-[247.5px]">
+          사전 측정 후 목표 설정 (설문 Q9 사진 신뢰도 2.77점은 다른 문항이라 참고만)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1366.5px] w-[277.5px]">
+          사용성 테스트에서 1차 시안·수정 시안 동일 과제 후 5점 척도로 측정
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1443px] w-[1320px]" data-name="Rectangle"></div>
+        <div class="absolute bg-[#0b0b0b] h-[225px] left-[60px] top-[1482px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#cfcfcf] text-[12px] top-[1504.5px] whitespace-nowrap">
+          합격 판정 룰
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[87px] not-italic text-[21px] text-white top-[1539px] whitespace-nowrap">
+          필수 합격
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[87px] not-italic text-[#cfcfcf] text-[12px] top-[1578px] w-[292.5px]">
+          K1 첫 문의 전송 비율이 사전 측정 기준값보다 개선 (목표치는 사전 측정 후 설정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[409.5px] not-italic text-[21px] text-white top-[1539px] whitespace-nowrap">
+          권장 합격
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[409.5px] not-italic text-[#cfcfcf] text-[12px] top-[1578px] w-[292.5px]">
+          보조 지표 K2 · K3 중 1개 이상 개선. 부록 지표는 참고로 해석
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[732px] not-italic text-[21px] text-white top-[1539px] whitespace-nowrap">
+          최종 판정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[732px] not-italic text-[#cfcfcf] text-[12px] top-[1578px] w-[292.5px]">
+          K1 개선 + 보조 지표 1개 이상 개선 시 To-Be 채택 검토. 기준치는 사전 측정 후 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[1054.5px] not-italic text-[21px] text-white top-[1539px] whitespace-nowrap">
+          측정 시점
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1054.5px] not-italic text-[#cfcfcf] text-[12px] top-[1578px] w-[292.5px]">
+          지금은 사용성 테스트, 운영 KPI는 운영 데이터 접근 시 측정. 측정 기간은 트래픽 확인 후 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1767px] whitespace-nowrap">
+          부록 · 참고 지표 (운영 시 측정)
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[1797px] whitespace-nowrap">
+          ID
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[150px] not-italic text-[#7a7a7a] text-[12px] top-[1797px] whitespace-nowrap">
+          지표
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[360px] not-italic text-[#7a7a7a] text-[12px] top-[1797px] whitespace-nowrap">
+          측정 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[795px] not-italic text-[#7a7a7a] text-[12px] top-[1797px] whitespace-nowrap">
+          BASELINE → TO-BE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1080px] not-italic text-[#7a7a7a] text-[12px] top-[1797px] whitespace-nowrap">
+          측정 방법
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[1821px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1836px] whitespace-nowrap">
+          K4
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1839px] w-[180px]">
+          채팅 CTA 클릭 비중
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1837.5px] w-[405px]">
+          채팅·전화 연락 CTA 클릭 중 채팅 클릭의 비율. 실제 문의 전송 비율과는 별개
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1837.5px] w-[247.5px]">
+          사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1837.5px] w-[277.5px]">
+          채팅 클릭 ÷ (채팅 + 전화 클릭) × 100
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1883.25px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1899.75px] whitespace-nowrap">
+          K5
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1902.75px] w-[180px]">
+          헛걸음률
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1901.25px] w-[405px]">연락 후 방문했으나 사진·설명과 달라 돌아온 비율(방문 건 기준). 설문의 "헛걸음 경험자 비율(사람 기준) 61.5%"와 분모가 달라 직접 비교하지 않음</p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1901.25px] w-[247.5px]">
+          기준값 사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1901.25px] w-[277.5px]">
+          방문 후 미계약 유저 대상 인앱 피드백 수집
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[1958.25px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[1974.75px] whitespace-nowrap">
+          K6
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[1977.75px] w-[180px]">
+          7일 재방문율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[1976.25px] w-[405px]">
+          첫 방문 후 7일 이내 앱을 다시 열어 탐색을 재개한 비율
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[1976.25px] w-[247.5px]">
+          사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[1976.25px] w-[277.5px]">
+          코호트 분석으로 개선 전후 비교
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[2022px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[2038.5px] whitespace-nowrap">
+          K7
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[2041.5px] w-[180px]">
+          위반건축물 불안 감소
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[2040px] w-[405px]">
+          방을 구하며 위반건축물 불안을 느낀 경험률
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[2040px] w-[247.5px]">
+          설문 61.5%(8/13) → 사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[2040px] w-[277.5px]">Q11 재배포, "자주 + 가끔" 합산 비교</p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[2085.75px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[2102.25px] whitespace-nowrap">
+          K8
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[2105.25px] w-[180px]">
+          SEQ (탐색 용이성)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[2103.75px] w-[405px]">
+          원하는 조건의 매물을 찾는 과정의 쉬움·어려움 체감 점수
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[2103.75px] w-[247.5px]">
+          설문 3.08점 → 사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[2103.75px] w-[277.5px]">
+          Q7 동일 문항 재측정 (높을수록 어려움)
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[2149.5px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[2166px] whitespace-nowrap">
+          K9
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[150px] not-italic text-[#0b0b0b] text-[15px] top-[2169px] w-[180px]">
+          연락 방식 만족도
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[360px] not-italic text-[#333] text-[12px] top-[2167.5px] w-[405px]">
+          인앱 채팅 연락 방식의 편의성 체감 점수(5점 척도)
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[795px] not-italic text-[#0b0b0b] text-[13.5px] top-[2167.5px] w-[247.5px]">
+          기준값 사전 측정 후 목표 설정
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[1080px] not-italic text-[#444] text-[12px] top-[2167.5px] w-[277.5px]">
+          사전 측정 후 동일 척도로 사후 비교
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[2213.25px] w-[1320px]" data-name="Rectangle"></div>
+      </div></div></div></section>
+</div>
+<div class="jang j8">
+<section class="sec" style="background:#ffffff" aria-label="08 scene 01"><div class="wrap" data-h="1091.19"><div class="sc" style="width:1440px;height:1091.19px"><div class="relative bg-white h-[1091.19px] overflow-clip w-[1440px]" data-name="08 scene 01">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          08 · KEY SCENE 01
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[150px] top-[97.5px] tracking-[-19.5px] whitespace-nowrap f-an">
+          SCENE 01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[750px] not-italic text-[#0b0b0b] text-[34.5px] top-[172.5px] whitespace-nowrap">
+          사진 신뢰
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[1.6] left-[750px] not-italic text-[#7a7a7a] text-[13.5px] top-[225px] whitespace-nowrap">
+          1차 시안 → 수정 시안
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[21px] top-[315px] w-[525px]">
+          왜 바꿨나 — 배지가 아니라 판단 근거를 보여줘야, 유저가 스스로 판단한다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[420px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[432px] whitespace-nowrap">
+          1차 시안의 문제
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[429px] w-[412.5px]">"실측 인증" 배지만 있고 누가·언제·어디까지 확인했는지 알 수 없다. 사진은 중개사가 제출한 자료인데 확인된 것처럼 읽힌다.</p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[489px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[501px] whitespace-nowrap">
+          조사 근거
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[498px] w-[412.5px]">
+          불편 1위 76.9%(10/13) · 사진 신뢰도 2.77/5 · 헛걸음 61.5%(8/13). 소규모 표본(n=13)의 응답.
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[558px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[570px] whitespace-nowrap">
+          수정 화면
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[567px] w-[412.5px]">"실측" 표현을 쓰지 않고 "제출된 사진"으로 표기한다. 제출자 / 검증 상태 / 제공 사진 범위를 나눠 보여주고, 추가 확인이 필요한 부분을 함께 표시.</p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[627px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[639px] whitespace-nowrap">
+          검증할 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[636px] w-[412.5px]">
+          동일 과제(방 상태 판단)에서 1차 시안·수정 시안의 판단 근거 이해도·과신 여부 비교. 사용성 테스트 예정.
+        </p>
+        <div class="absolute bg-[#efefef] h-[780px] left-[615px] top-[247.5px] w-[765px]" data-name="Rectangle"></div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[633px] left-[645px] rounded-[19.5px] top-[285px] w-[292.5px]" data-name="photo">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[19.5px] size-full" src="img/763eb.png">
+        </div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[633px] left-[982.5px] overflow-clip rounded-[19.5px] top-[285px] w-[292.5px]" data-name="MOCK 43:2">
+          <div class="absolute bg-white border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col h-[633px] items-start left-[-1.5px] overflow-clip rounded-[24px] top-[-1.5px] w-[292.5px]" data-name="after 장면 01">
+            <div class="[word-break:break-word] content-stretch flex items-center justify-between leading-[1.4] not-italic overflow-clip px-[18px] py-[9px] relative shrink-0 w-full whitespace-nowrap" data-name="Frame">
+              <p class="f-pb relative shrink-0 text-[#14171f] text-[9px]">
+                9:41
+              </p>
+              <p class="f-pm relative shrink-0 text-[#5b6372] text-[7.5px]">
+                변경 영역 발췌 · 예시 데이터
+              </p>
+            </div>
+            <div class="[word-break:break-word] content-stretch flex f-pb gap-[9px] items-center leading-[1.4] not-italic overflow-clip px-[12px] py-[9px] relative shrink-0 text-[#14171f] w-full" data-name="Frame">
+              <p class="relative shrink-0 text-[16.5px] whitespace-nowrap">
+                ‹
+              </p>
+              <p class="flex-[1_0_0] min-w-px relative text-[12px]">
+                매물 57069134
+              </p>
+            </div>
+            <div class="[word-break:break-word] border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex gap-[12px] items-start leading-[1.4] not-italic overflow-clip px-[12px] py-[6px] relative shrink-0 text-[9px] w-full whitespace-nowrap" data-name="Frame">
+              <p class="f-pb relative shrink-0 text-[#326cf9]">
+                가격정보
+              </p>
+              <p class="f-pm relative shrink-0 text-[#5b6372]">
+                상세정보
+              </p>
+              <p class="f-pm relative shrink-0 text-[#5b6372]">
+                옵션
+              </p>
+              <p class="f-pm relative shrink-0 text-[#5b6372]">
+                안심정보
+              </p>
+              <p class="f-pm relative shrink-0 text-[#5b6372]">
+                거래정보
+              </p>
+            </div>
+            <div class="bg-[#9aa0aa] content-stretch flex flex-col h-[142.5px] items-start justify-end overflow-clip pb-[9px] pl-[9px] relative shrink-0 w-full" data-name="Frame">
+              <div class="bg-[#5b6372] content-stretch flex items-start overflow-clip px-[7.5px] py-[3px] relative rounded-[10.5px] shrink-0" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[9px] text-white whitespace-nowrap">
+                  제출된 사진 · 다방 검증 전
+                </p>
+              </div>
+            </div>
+            <div class="content-stretch flex flex-col gap-[7.5px] items-start overflow-clip px-[12px] py-[9px] relative shrink-0 w-full" data-name="Frame">
+              <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[18px] whitespace-nowrap">
+                월세 300/50
+              </p>
+              <p class="[word-break:break-word] f-pm leading-[1.4] min-w-full not-italic relative shrink-0 text-[#5b6372] text-[9px] w-[min-content]">
+                깔끔한 정투룸 · 39.66㎡ · 고층 · 관리비 8만원
+              </p>
+              <div class="bg-[#f6f7f9] content-stretch flex flex-col gap-[6px] items-start overflow-clip px-[10.5px] py-[9px] relative rounded-[9px] shrink-0 w-full" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[10.5px] whitespace-nowrap">
+                  사진 확인 정보
+                </p>
+                <div class="[word-break:break-word] content-stretch flex f-pm gap-[7.5px] items-start leading-[1.4] not-italic overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    제출자
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    중개사 (용공인중개사사무소)
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-pm gap-[7.5px] items-start leading-[1.4] not-italic overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    검증 상태
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    다방 검증 전
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-pm gap-[7.5px] items-start leading-[1.4] not-italic overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    제공 사진 범위
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    거실·주방·욕실 3컷
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-pm gap-[7.5px] items-start leading-[1.4] not-italic overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    제출일
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    2026.10.02 (예시)
+                  </p>
+                </div>
+                <div class="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-name="Frame">
+                  <div class="bg-[#fff0dc] content-stretch flex items-start overflow-clip px-[6px] py-[1.5px] relative rounded-[7.5px] shrink-0" data-name="Frame">
+                    <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#b35a00] text-[8.25px] whitespace-nowrap">
+                      추가 확인 필요
+                    </p>
+                  </div>
+                  <p class="[word-break:break-word] f-pm leading-[1.4] not-italic relative shrink-0 text-[#5b6372] text-[9px] whitespace-nowrap">
+                    광각·보정 여부는 방문 시 확인
+                  </p>
+                </div>
+              </div>
+              <p class="[word-break:break-word] f-nk font-normal leading-[1.4] min-w-full relative shrink-0 text-[#5b6372] text-[9px] w-[min-content]">
+                제출된 사진은 중개사가 제공한 자료이며, 앱이 실제 상태를 보증하지 않습니다.
+              </p>
+            </div>
+            <div class="flex-[1_0_0] min-h-px relative w-full" data-name="Frame"></div>
+            <div class="bg-white border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[9px] relative shrink-0 w-full" data-name="Frame">
+              <div class="bg-[#fdecec] content-stretch flex items-start overflow-clip px-[7.5px] py-[6px] relative rounded-[9px] shrink-0" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#d64545] text-[12px] whitespace-nowrap">
+                  ☎
+                </p>
+              </div>
+              <div class="bg-[#326cf9] content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip py-[10.5px] relative rounded-[9px]" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap">
+                  채팅 문의
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#7a7a7a] text-[12px] top-[247.5px] whitespace-nowrap">
+          BEFORE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[258.75px] whitespace-nowrap">
+          AFTER
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#0b0b0b] text-[12px] top-[928.5px] w-[292.5px]">
+          1차 시안 (S3) · 실측 인증 배지 + 안심 점수 87
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[928.5px] w-[292.5px]">
+          수정 · 제출자·검증 상태·사진 범위 (변경 영역 발췌 · 예시 데이터)
+        </p>
+      </div></div></div></section>
+<section class="sec" style="background:#efefef" aria-label="08 scene 02"><div class="wrap" data-h="1091.19"><div class="sc" style="width:1440px;height:1091.19px"><div class="relative bg-[#efefef] h-[1091.19px] overflow-clip w-[1440px]" data-name="08 scene 02">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          08 · KEY SCENE 02
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[150px] top-[97.5px] tracking-[-19.5px] whitespace-nowrap f-an">
+          SCENE 02
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[750px] not-italic text-[#0b0b0b] text-[34.5px] top-[172.5px] whitespace-nowrap">
+          안심 정보
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[750px] text-[#7a7a7a] text-[13.5px] top-[225px] whitespace-nowrap">
+          1차 시안 → 수정 시안
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[21px] top-[315px] w-[525px]">
+          왜 바꿨나 — 안전을 보증하지 않고, 무엇이 확인됐고 무엇이 미확인인지 보여준다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[420px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[432px] whitespace-nowrap">
+          1차 시안의 문제
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[429px] w-[412.5px]">"안심 점수 87"·"위반건축물 없음"이 산정 근거와 확인 범위 없이 확정된 안전 판단처럼 보인다.</p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[489px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[501px] whitespace-nowrap">
+          조사 근거
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[498px] w-[412.5px]">
+          불편 2위 61.5%(8/13) · 중개사 우회 문의 46.2%(6/13) · 방법 모름 30.8%(4/13). 건축물대장에는 적발된 위반건축물만 기록된다(05).
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[558px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[570px] whitespace-nowrap">
+          수정 화면
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[567px] w-[412.5px]">
+          점수를 없애고 항목별로 누가·언제·무엇을 확인했는지(확인 서류·주체·확인일·범위)와 추가 확인 필요 여부를 표시.
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[627px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[639px] whitespace-nowrap">
+          검증할 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[636px] w-[412.5px]">화면을 본 유저가 "무엇이 확인됐고 무엇이 미확인인지" 설명하는지, 과신 여부. 사용성 테스트 예정.</p>
+        <div class="absolute bg-white h-[780px] left-[615px] top-[247.5px] w-[765px]" data-name="Rectangle"></div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[705px] left-[645px] rounded-[19.5px] top-[285px] w-[292.5px]" data-name="photo">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[19.5px] size-full" src="img/54dd4.png">
+        </div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[633px] left-[982.5px] overflow-clip rounded-[19.5px] top-[285px] w-[292.5px]" data-name="MOCK 43:90">
+          <div class="absolute bg-white border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col h-[633px] items-start left-[-1.5px] overflow-clip rounded-[24px] top-[-1.5px] w-[292.5px]" data-name="after 장면 02">
+            <div class="[word-break:break-word] content-stretch flex items-center justify-between leading-[1.4] overflow-clip px-[18px] py-[9px] relative shrink-0 w-full whitespace-nowrap" data-name="Frame">
+              <p class="f-pb not-italic relative shrink-0 text-[#14171f] text-[9px]">
+                9:41
+              </p>
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372] text-[7.5px]">
+                변경 영역 발췌 · 예시 데이터
+              </p>
+            </div>
+            <div class="[word-break:break-word] content-stretch flex f-pb gap-[9px] items-center leading-[1.4] not-italic overflow-clip px-[12px] py-[9px] relative shrink-0 text-[#14171f] w-full" data-name="Frame">
+              <p class="relative shrink-0 text-[16.5px] whitespace-nowrap">
+                ‹
+              </p>
+              <p class="flex-[1_0_0] min-w-px relative text-[12px]">
+                매물 57069134
+              </p>
+            </div>
+            <div class="[word-break:break-word] border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex gap-[12px] items-start leading-[1.4] overflow-clip px-[12px] py-[6px] relative shrink-0 text-[9px] w-full whitespace-nowrap" data-name="Frame">
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372]">
+                가격정보
+              </p>
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372]">
+                상세정보
+              </p>
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372]">
+                옵션
+              </p>
+              <p class="f-pb not-italic relative shrink-0 text-[#326cf9]">
+                안심정보
+              </p>
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372]">
+                거래정보
+              </p>
+            </div>
+            <div class="content-stretch flex flex-col gap-[7.5px] items-start overflow-clip px-[12px] py-[7.5px] relative shrink-0 w-full" data-name="Frame">
+              <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[13.5px] whitespace-nowrap">
+                안심 정보 · 확인 상태
+              </p>
+              <div class="border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col gap-[4.5px] items-start overflow-clip px-[10.5px] py-[9px] relative rounded-[9px] shrink-0 w-full" data-name="Frame">
+                <div class="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-name="Frame">
+                  <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[10.5px] whitespace-nowrap">
+                    위반건축물
+                  </p>
+                  <div class="bg-[#e3f6f0] content-stretch flex items-start overflow-clip px-[6px] py-[1.5px] relative rounded-[7.5px] shrink-0" data-name="Frame">
+                    <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#1ca885] text-[8.25px] whitespace-nowrap">
+                      기록 없음 · 확인 완료
+                    </p>
+                  </div>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인 서류
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    건축물대장
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인 주체
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    다방 담당자 (문서 대조)
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인일
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    2026.10.05 (예시)
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인 범위
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    대장에 기재된 사항만
+                  </p>
+                </div>
+              </div>
+              <div class="border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col gap-[4.5px] items-start overflow-clip px-[10.5px] py-[9px] relative rounded-[9px] shrink-0 w-full" data-name="Frame">
+                <div class="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-name="Frame">
+                  <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[10.5px] whitespace-nowrap">
+                    불법증축 여부
+                  </p>
+                  <div class="bg-[#eceef2] content-stretch flex items-start overflow-clip px-[6px] py-[1.5px] relative rounded-[7.5px] shrink-0" data-name="Frame">
+                    <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#5b6372] text-[8.25px] whitespace-nowrap">
+                      확인 자료 없음
+                    </p>
+                  </div>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인 서류
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    없음
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    추가 확인
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    방문 시 구조 확인 · 중개사 문의
+                  </p>
+                </div>
+              </div>
+              <div class="border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col gap-[4.5px] items-start overflow-clip px-[10.5px] py-[9px] relative rounded-[9px] shrink-0 w-full" data-name="Frame">
+                <div class="content-stretch flex gap-[6px] items-center overflow-clip relative shrink-0" data-name="Frame">
+                  <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[10.5px] whitespace-nowrap">
+                    소방시설
+                  </p>
+                  <div class="bg-[#fff0dc] content-stretch flex items-start overflow-clip px-[6px] py-[1.5px] relative rounded-[7.5px] shrink-0" data-name="Frame">
+                    <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#b35a00] text-[8.25px] whitespace-nowrap">
+                      서류 미제출
+                    </p>
+                  </div>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    확인 서류
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    소방 점검서류 미제출
+                  </p>
+                </div>
+                <div class="[word-break:break-word] content-stretch flex f-nk font-normal gap-[7.5px] items-start leading-[1.4] overflow-clip relative shrink-0 w-full" data-name="Frame">
+                  <p class="h-[13.5px] relative shrink-0 text-[#5b6372] text-[9px] w-[69px]">
+                    추가 확인
+                  </p>
+                  <p class="flex-[1_0_0] min-w-px relative text-[#14171f] text-[9.75px]">
+                    중개사에게 서류 요청
+                  </p>
+                </div>
+              </div>
+              <p class="[word-break:break-word] f-nk font-normal leading-[1.4] min-w-full relative shrink-0 text-[#5b6372] text-[9px] w-[min-content]">건축물대장에는 적발된 위반건축물만 기록됩니다. "기록 없음"은 문제가 없다는 보증이 아닙니다.</p>
+            </div>
+            <div class="flex-[1_0_0] min-h-px relative w-full" data-name="Frame"></div>
+            <div class="bg-white border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[9px] relative shrink-0 w-full" data-name="Frame">
+              <div class="bg-[#fdecec] content-stretch flex items-start overflow-clip px-[7.5px] py-[6px] relative rounded-[9px] shrink-0" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#d64545] text-[12px] whitespace-nowrap">
+                  ☎
+                </p>
+              </div>
+              <div class="bg-[#326cf9] content-stretch flex flex-[1_0_0] items-center justify-center min-w-px overflow-clip py-[10.5px] relative rounded-[9px]" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[12px] text-white whitespace-nowrap">
+                  채팅 문의
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#7a7a7a] text-[12px] top-[247.5px] whitespace-nowrap">
+          BEFORE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[258.75px] whitespace-nowrap">
+          AFTER
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#0b0b0b] text-[12px] top-[1000.5px] w-[292.5px]">1차 시안 (S6) · "위반건축물 없음" 체크리스트</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[928.5px] w-[292.5px]">
+          수정 · 점수 삭제, 확인 주체·일자·범위 표기 (변경 영역 발췌 · 예시 데이터)
+        </p>
+      </div></div></div></section>
+<section class="sec" style="background:#ffffff" aria-label="08 scene 03"><div class="wrap" data-h="1091.19"><div class="sc" style="width:1440px;height:1091.19px"><div class="relative bg-white h-[1091.19px] overflow-clip w-[1440px]" data-name="08 scene 03">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          08 · KEY SCENE 03
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[150px] top-[97.5px] tracking-[-19.5px] whitespace-nowrap f-an">
+          SCENE 03
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[645px] not-italic text-[#0b0b0b] text-[34.5px] top-[160.5px] whitespace-nowrap">
+          첫 문의
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[645px] text-[#7a7a7a] text-[13.5px] top-[213px] whitespace-nowrap">
+          1차 시안 → 수정 시안
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[21px] top-[315px] w-[525px]">
+          왜 바꿨나 — 첫 문의 작성 부담이 있을 것으로 가정해, 보내고 싶은 질문을 바로 고르게 한다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[2.25px] left-[60px] top-[420px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[432px] whitespace-nowrap">
+          1차 시안의 문제
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[429px] w-[412.5px]">
+          채팅 CTA는 있지만 빈 입력창에서 시작한다. 첫 문의 작성 부담이 있을 것으로 가정해 질문 템플릿을 제안했다. 이 부담은 현재 수치만으로는 확인되지 않아 테스트에서 확인한다.
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[508.5px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[520.5px] whitespace-nowrap">
+          조사 근거
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[517.5px] w-[412.5px]">
+          인앱 채팅 선택 46.2%(6/13) · 전화 선택 7.7%(1/13) · 전화 부담 46.2%(Q6). n=13. 이 수치는 연락 수단 선호까지만 보여준다.
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[577.5px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[589.5px] whitespace-nowrap">
+          수정 화면
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[172.5px] not-italic text-[#0b0b0b] text-[12px] top-[586.5px] w-[412.5px]">
+          채팅창에 확인 질문 3개(사진·서류·방문)를 제안한다. 질문을 고르면 입력창에 들어가고, 고친 뒤 보낼 수 있다. 전화는 보조 아이콘(☎)으로 유지.
+        </p>
+        <div class="absolute bg-[#cfcfcf] h-[0.75px] left-[60px] top-[646.5px] w-[525px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#7a7a7a] text-[12px] top-[658.5px] whitespace-nowrap">
+          검증할 내용
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[172.5px] text-[#0b0b0b] text-[12px] top-[655.5px] w-[412.5px]">
+          첫 문의 작성이 쉬워졌는지(작성 시간·완료 여부)와 K1 첫 문의 전송 비율을 1차 시안·수정 시안 동일 과제로 비교. 서비스 전환율은 운영 데이터 접근 시 별도 측정.
+        </p>
+        <div class="absolute bg-[#efefef] h-[780px] left-[615px] top-[247.5px] w-[765px]" data-name="Rectangle"></div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[633px] left-[645px] rounded-[19.5px] top-[285px] w-[292.5px]" data-name="photo">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[19.5px] size-full" src="img/a2ca8.png">
+        </div>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[633px] left-[982.5px] overflow-clip rounded-[19.5px] top-[285px] w-[292.5px]" data-name="MOCK 43:212">
+          <div class="absolute bg-white border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-col h-[633px] items-start left-[-1.5px] overflow-clip rounded-[24px] top-[-1.5px] w-[292.5px]" data-name="after 장면 03">
+            <div class="[word-break:break-word] content-stretch flex items-center justify-between leading-[1.4] overflow-clip px-[18px] py-[9px] relative shrink-0 w-full whitespace-nowrap" data-name="Frame">
+              <p class="f-pb not-italic relative shrink-0 text-[#14171f] text-[9px]">
+                9:41
+              </p>
+              <p class="f-nk font-normal relative shrink-0 text-[#5b6372] text-[7.5px]">
+                예시 데이터
+              </p>
+            </div>
+            <div class="content-stretch flex gap-[9px] items-center overflow-clip px-[12px] py-[9px] relative shrink-0 w-full" data-name="Frame">
+              <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[16.5px] whitespace-nowrap">
+                ‹
+              </p>
+              <p class="[word-break:break-word] flex-[1_0_0] f-pb leading-[1.4] min-w-px not-italic relative text-[#14171f] text-[12px]">
+                용공인중개사사무소
+              </p>
+              <div class="bg-[#fdecec] content-stretch flex items-start overflow-clip px-[7.5px] py-[4.5px] relative rounded-[12px] shrink-0" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#d64545] text-[10.5px] whitespace-nowrap">
+                  ☎
+                </p>
+              </div>
+            </div>
+            <div class="content-stretch flex flex-[1_0_0] flex-col gap-[7.5px] items-start min-h-px overflow-clip px-[12px] py-[9px] relative w-full" data-name="Frame">
+              <p class="[word-break:break-word] f-nk font-normal leading-[1.4] min-w-full relative shrink-0 text-[#5b6372] text-[8.25px] w-[min-content]">
+                평균 응답 7분 (최근 30일 기준, 예시)
+              </p>
+              <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[#14171f] text-[10.5px] whitespace-nowrap">
+                무엇을 확인하고 싶으세요?
+              </p>
+              <div class="bg-[#ebf0ff] content-stretch flex items-start overflow-clip px-[10.5px] py-[8.25px] relative rounded-[15px] shrink-0 w-full" data-name="Frame">
+                <p class="[word-break:break-word] f-nk font-normal leading-[1.4] relative shrink-0 text-[#326cf9] text-[10.5px] whitespace-nowrap">
+                  최근에 촬영한 방 사진을 더 볼 수 있나요?
+                </p>
+              </div>
+              <div class="bg-[#ebf0ff] content-stretch flex items-start overflow-clip px-[10.5px] py-[8.25px] relative rounded-[15px] shrink-0 w-full" data-name="Frame">
+                <p class="[word-break:break-word] f-nk font-normal leading-[1.4] relative shrink-0 text-[#326cf9] text-[10.5px] whitespace-nowrap">
+                  위반건축물 확인 서류를 볼 수 있나요?
+                </p>
+              </div>
+              <div class="bg-[#ebf0ff] content-stretch flex items-start overflow-clip px-[10.5px] py-[8.25px] relative rounded-[15px] shrink-0 w-full" data-name="Frame">
+                <p class="[word-break:break-word] f-nk font-normal leading-[1.4] relative shrink-0 text-[#326cf9] text-[10.5px] whitespace-nowrap">
+                  방문 가능한 시간이 언제인가요?
+                </p>
+              </div>
+            </div>
+            <div class="border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex gap-[6px] items-center overflow-clip px-[12px] py-[9px] relative shrink-0 w-full" data-name="Frame">
+              <div class="border-[#e5e8ee] border-[0.75px] border-solid content-stretch flex flex-[1_0_0] items-start min-w-px overflow-clip px-[10.5px] py-[8.25px] relative rounded-[9px]" data-name="Frame">
+                <p class="[word-break:break-word] f-nk font-normal leading-[1.4] relative self-stretch shrink-0 text-[#9aa0aa] text-[9.75px] w-[141.75px]">
+                  직접 입력하거나 질문을 선택하세요
+                </p>
+              </div>
+              <div class="bg-[#c9ced8] content-stretch flex items-start overflow-clip px-[10.5px] py-[8.25px] relative rounded-[9px] shrink-0" data-name="Frame">
+                <p class="[word-break:break-word] f-pb leading-[1.4] not-italic relative shrink-0 text-[9.75px] text-white whitespace-nowrap">
+                  보내기
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#7a7a7a] text-[12px] top-[247.5px] whitespace-nowrap">
+          BEFORE
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[258.75px] whitespace-nowrap">
+          AFTER
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[645px] not-italic text-[#0b0b0b] text-[12px] top-[928.5px] w-[292.5px]">
+          1차 시안 (S9) · 채팅 문의 CTA + 전화 보조
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[982.5px] not-italic text-[#0b0b0b] text-[12px] top-[928.5px] w-[292.5px]">
+          수정 · 질문 템플릿 제안 (예시 데이터)
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j9">
+<section class="sec" style="background:#efefef" aria-label="14 screen flow"><div class="wrap" data-h="1468.69"><div class="sc" style="width:1440px;height:1468.69px"><div class="relative bg-[#efefef] h-[1468.69px] overflow-clip w-[1440px]" data-name="14 screen flow">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          09 · SCREEN FLOW
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[112.5px] top-[97.5px] tracking-[-14.625px] whitespace-nowrap f-an">
+          SCREEN FLOW.
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[750px] text-[#0b0b0b] text-[13.5px] top-[127.5px] w-[630px]">
+          ● 검은 점 = 다음 화면으로 넘어가는 트리거(탭·버튼)의 위치. 화살표 위 라벨 = 어떤 동작으로 넘어가는지. 수정 시안으로 교체한 화면은 S1·S2·S3·S6·S10이고(S3·S6은 변경 영역 발췌), S9-2는 새로 추가한 채팅 문의 화면이다.
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[60px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/5998b.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S1 HOME
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[298.5px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/825aa.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[298.5px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S10 MAP
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[537px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/ec2e5.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[537px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S2 LISTING
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[775.5px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/8b89d.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[775.5px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S3 DETAIL
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[1014px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/b31b2.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1014px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S4 PRICE
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[1252.5px] rounded-[10.5px] top-[445px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/a316d.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1252.5px] not-italic text-[#0b0b0b] text-[12px] top-[727px] whitespace-nowrap">
+          S5 INFO
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[60px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/269ef.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S6 SAFETY
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[298.5px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/c005f.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[298.5px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S7 DEALS
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[537px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/7860c.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[537px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S8 3D
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[775.5px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/a2ca8.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[775.5px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S9 AGENT
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[1014px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/ab3e9.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1014px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S9-2 CHAT
+        </p>
+        <div class="absolute border-[#0b0b0b] border-[1.5px] border-solid h-[276px] left-[1252.5px] rounded-[10.5px] top-[857.5px] w-[127.5px]" data-name="thumb">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10.5px] size-full" src="img/e0a47.png">
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[1252.5px] not-italic text-[#0b0b0b] text-[12px] top-[1139.5px] whitespace-nowrap">
+          S11 EMPTY
+        </p>
+        <div class="absolute h-0 left-[131.25px] top-[673.85px] w-[56.25px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-1.33%]">
+            <img alt="" class="block max-w-none size-full" src="img/d6363.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[190.5px] top-[668.65px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/23676.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[243px] not-italic text-[#0b0b0b] text-[12px] text-center top-[654.35px] w-[105px]">
+          지도 미리보기
+        </p>
+        <div class="absolute left-[115.5px] size-[16.5px] top-[665.6px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[123.75px] not-italic text-[12px] text-center text-white top-[668.73px] w-[16.5px]">
+          1
+        </p>
+        <div class="absolute h-0 left-[369.75px] top-[688.88px] w-[56.25px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-1.33%]">
+            <img alt="" class="block max-w-none size-full" src="img/d6363.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[429px] top-[683.65px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/ceaf8.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[481.5px] not-italic text-[#0b0b0b] text-[12px] text-center top-[669.38px] w-[105px]">
+          목록 전체보기
+        </p>
+        <div class="absolute left-[354px] size-[16.5px] top-[680.63px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[362.25px] not-italic text-[12px] text-center text-white top-[683.77px] w-[16.5px]">
+          2
+        </p>
+        <div class="absolute h-0 left-[608.25px] top-[543.08px] w-[56.25px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-1.33%]">
+            <img alt="" class="block max-w-none size-full" src="img/d6363.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[667.5px] top-[537.85px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/badd7.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[12px] text-center top-[523.58px] w-[105px]">
+          매물 카드
+        </p>
+        <div class="absolute left-[592.5px] size-[16.5px] top-[534.83px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[600.75px] not-italic text-[12px] text-center text-white top-[537.96px] w-[16.5px]">
+          3
+        </p>
+        <div class="absolute h-0 left-[797.71px] top-[664.69px] w-[105.288px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-0.71%]">
+            <img alt="" class="block max-w-none size-full" src="img/7b66e.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[906px] top-[659.5px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/c1acd.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[958.5px] not-italic text-[#0b0b0b] text-[12px] text-center top-[645.19px] w-[105px]">
+          가격정보 탭
+        </p>
+        <div class="absolute left-[781.96px] size-[16.5px] top-[656.44px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[790.21px] not-italic text-[12px] text-center text-white top-[659.58px] w-[16.5px]">
+          4
+        </p>
+        <div class="absolute h-0 left-[1057.46px] top-[484.88px] w-[84.038px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-0.89%]">
+            <img alt="" class="block max-w-none size-full" src="img/c859e.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[1144.5px] top-[479.65px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/ceaf8.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[1197px] not-italic text-[#0b0b0b] text-[12px] text-center top-[465.38px] w-[105px]">
+          상세정보 탭
+        </p>
+        <div class="absolute left-[1041.71px] size-[16.5px] top-[476.63px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[1049.96px] not-italic text-[12px] text-center text-white top-[479.77px] w-[16.5px]">
+          5
+        </p>
+        <div class="absolute h-[228.615px] left-[1310.04px] top-[492.38px] w-0" data-name="Vector">
+          <div class="absolute inset-[-0.33%_-0.75px]">
+            <img alt="" class="block max-w-none size-full" src="img/a2dbd.svg">
+          </div>
+        </div>
+        <div class="absolute h-[95.25px] left-[123.75px] top-[721px] w-[1186.288px]" data-name="Vector">
+          <div class="absolute inset-[-1.18%_0]">
+            <img alt="" class="block max-w-none size-full" src="img/33358.svg">
+          </div>
+        </div>
+        <div class="absolute h-[35.25px] left-[118.5px] top-[816.25px] w-[10.5px]" data-name="Vector">
+          <div class="absolute inset-[-3.19%_-10.72%]">
+            <img alt="" class="block max-w-none size-full" src="img/98fff.svg">
+          </div>
+        </div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[694.39px] not-italic text-[#0b0b0b] text-[12px] top-[795.25px] whitespace-nowrap">
+          옵션 탭
+        </p>
+        <div class="absolute left-[1301.79px] size-[16.5px] top-[476.63px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[1310.04px] not-italic text-[12px] text-center text-white top-[479.77px] w-[16.5px]">
+          6
+        </p>
+        <div class="absolute h-0 left-[147.6px] top-[896.73px] w-[39.904px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-1.88%]">
+            <img alt="" class="block max-w-none size-full" src="img/f2780.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.5px] left-[190.5px] top-[891.48px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.72%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/ce87a.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[243px] not-italic text-[#0b0b0b] text-[12px] text-center top-[877.23px] w-[105px]">
+          거래정보 탭
+        </p>
+        <div class="absolute left-[131.85px] size-[16.5px] top-[888.48px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[140.1px] not-italic text-[12px] text-center text-white top-[891.62px] w-[16.5px]">
+          7
+        </p>
+        <div class="absolute h-0 left-[426px] top-[897.38px] w-[1.615px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-46.43%]">
+            <img alt="" class="block max-w-none size-full" src="img/69569.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[429px] top-[892.15px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/ceaf8.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[481.5px] not-italic text-[#0b0b0b] text-[12px] text-center top-[877.88px] w-[105px]">
+          3D투어 탭
+        </p>
+        <div class="absolute left-[411.87px] size-[16.5px] top-[889.13px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[420.12px] not-italic text-[12px] text-center text-white top-[892.27px] w-[16.5px]">
+          8
+        </p>
+        <div class="absolute h-0 left-[658.92px] top-[897.38px] w-[5.577px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-13.45%]">
+            <img alt="" class="block max-w-none size-full" src="img/2eb4b.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.425px] left-[667.5px] top-[892.15px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.79%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/ceaf8.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[720px] not-italic text-[#0b0b0b] text-[12px] text-center top-[877.88px] w-[105px]">
+          다음 탭
+        </p>
+        <div class="absolute left-[643.17px] size-[16.5px] top-[889.13px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[651.42px] not-italic text-[12px] text-center text-white top-[892.27px] w-[16.5px]">
+          9
+        </p>
+        <div class="absolute h-0 left-[868px] top-[1120.67px] w-[35px]" data-name="Vector">
+          <div class="absolute inset-[-0.75px_-2.14%]">
+            <img alt="" class="block max-w-none size-full" src="img/5054f.svg">
+          </div>
+        </div>
+        <div class="absolute h-[5.173px] left-[903px] top-[1115.5px] w-0" data-name="Vector">
+          <div class="absolute inset-[-14.5%_-0.75px]">
+            <img alt="" class="block max-w-none size-full" src="img/7e58a.svg">
+          </div>
+        </div>
+        <div class="absolute h-[10.5px] left-[906px] top-[1110.25px] w-[105px]" data-name="Vector">
+          <div class="absolute inset-[-10.72%_-1.07%]">
+            <img alt="" class="block max-w-none size-full" src="img/244a6.svg">
+          </div>
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[958.5px] not-italic text-[#0b0b0b] text-[12px] text-center top-[1096px] w-[105px]">
+          채팅 문의 탭
+        </p>
+        <div class="absolute left-[852.25px] size-[16.5px] top-[1112.42px]" data-name="Ellipse">
+          <img alt="" class="absolute block inset-0 max-w-none size-full" src="img/2e6b9.svg">
+        </div>
+        <p class="-translate-x-1/2 [word-break:break-word] absolute f-pm leading-[1.6] left-[860.5px] not-italic text-[12px] text-center text-white top-[1115.56px] w-[16.5px]">
+          10
+        </p>
+        <div class="absolute bg-white h-[195px] left-[60px] top-[1210px] w-[1320px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#7a7a7a] text-[12px] top-[1229.5px] whitespace-nowrap">
+          전환 목록
+        </p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#0b0b0b] text-[12px] top-[1262.5px] w-[420px] whitespace-pre-wrap">1  S1 → S10  ·  지도 미리보기 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#0b0b0b] text-[12px] top-[1288px] w-[420px] whitespace-pre-wrap">2  S10 → S2  ·  매물 목록 전체보기</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[87px] not-italic text-[#0b0b0b] text-[12px] top-[1313.5px] w-[420px] whitespace-pre-wrap">3  S2 → S3  ·  매물 카드 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[522px] not-italic text-[#0b0b0b] text-[12px] top-[1262.5px] w-[420px] whitespace-pre-wrap">4  S3 → S4  ·  가격정보 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[522px] not-italic text-[#0b0b0b] text-[12px] top-[1288px] w-[420px] whitespace-pre-wrap">5  S4 → S5  ·  상세정보 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[522px] not-italic text-[#0b0b0b] text-[12px] top-[1313.5px] w-[420px] whitespace-pre-wrap">6  S5 → S6  ·  옵션 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[957px] not-italic text-[#0b0b0b] text-[12px] top-[1262.5px] w-[420px] whitespace-pre-wrap">7  S6 → S7  ·  거래정보 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[957px] not-italic text-[#0b0b0b] text-[12px] top-[1288px] w-[420px] whitespace-pre-wrap">8  S7 → S8  ·  3D투어 탭</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[957px] not-italic text-[#0b0b0b] text-[12px] top-[1313.5px] w-[420px] whitespace-pre-wrap">9  S8 → S9  ·  다음 탭 (중개사)</p>
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[957px] not-italic text-[#0b0b0b] text-[12px] top-[1339px] w-[420px] whitespace-pre-wrap">10  S9 → S9-2  ·  채팅 문의 탭 (질문 선택 → 입력창 반영 → 수정 → 보내기 → 전송 완료)</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[87px] text-[#7a7a7a] text-[12px] top-[1371.25px] whitespace-nowrap">※ S2 필터 결과가 0건이면 S11 Empty State로 이동하고, "조건 초기화" 탭 시 S2로 복귀한다.</p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[60px] top-[220px] w-[390px]" data-name="stage line"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[normal] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[232px] w-[390px]">
+          01 · 탐색 (S1 → S10 → S2)
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[20px] top-[258px] w-[390px]">
+          지도로 훑고, 목록으로 좁힌다
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[60px] text-[#0b0b0b] text-[16px] top-[292px] w-[390px]">
+          홈에서 지도 미리보기로 매물 분포를 먼저 보고, 목록 전체보기로 조건에 맞는 매물을 비교한다. 필터 결과가 0건이면 S11 Empty State로 가고, 조건 초기화로 돌아온다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[525px] top-[220px] w-[390px]" data-name="stage line"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[normal] left-[525px] not-italic text-[#0b0b0b] text-[12px] top-[232px] w-[390px]">
+          02 · 판단 (S3 → S8)
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[525px] not-italic text-[#0b0b0b] text-[20px] top-[258px] w-[390px]">
+          정보 탭을 따라 믿을 근거를 모은다
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[525px] text-[#0b0b0b] text-[16px] top-[292px] w-[390px]">
+          매물 카드를 열면 가격·상세·옵션·안심 정보·거래정보·3D투어 탭이 이어진다. 사진을 믿기 어렵다는 불편에 맞춰 서류 확인 상태(S3·S6)를 앞쪽에서 바로 보이게 바꿨다.
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[990px] top-[220px] w-[390px]" data-name="stage line"></div>
+        <p class="[word-break:break-word] absolute f-pm leading-[normal] left-[990px] not-italic text-[#0b0b0b] text-[12px] top-[232px] w-[390px]">
+          03 · 행동 (S9 → S9-2)
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[990px] not-italic text-[#0b0b0b] text-[20px] top-[258px] w-[390px]">
+          중개사에게 부담 없이 첫 문의를 보낸다
+        </p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[990px] text-[#0b0b0b] text-[16px] top-[292px] w-[390px]">
+          중개사 정보를 확인한 뒤 채팅 문의로 이동한다. 추천 질문을 고르면 입력창에 반영되고, 수정해서 보내면 전송이 끝난다. 전화 대신 선택할 수 있는 새 화면(S9-2)이다.
+        </p>
+      </div></div></div></section>
+</div>
+<div class="jang j10">
+<section class="sec" style="background:#efefef" aria-label="16 wrap-up"><div class="wrap" data-h="903.69"><div class="sc" style="width:1440px;height:903.69px"><div class="relative bg-[#efefef] h-[903.69px] overflow-clip w-[1440px]" data-name="16 wrap-up">
+        <p class="[word-break:break-word] absolute f-pm leading-[1.6] left-[60px] not-italic text-[#0b0b0b] text-[12px] top-[39px] whitespace-pre">UX PORTFOLIO — DABANG  —  문건호</p>
+        <p class="-translate-x-full [word-break:break-word] absolute f-pm leading-[1.6] left-[1380px] not-italic text-[#0b0b0b] text-[12px] text-right top-[39px] w-[315px]">
+          10 · WRAP-UP
+        </p>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[60px] not-italic text-[#0b0b0b] text-[165px] top-[97.5px] tracking-[-21.45px] whitespace-nowrap f-an">
+          WRAP-UP.
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[60px] not-italic text-[#0b0b0b] text-[30px] top-[322.5px] whitespace-nowrap">
+          확인한 것, 아직 모르는 것, 다음 검증
+        </p>
+        <div class="absolute bg-white left-[60px] size-[420px] top-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[87px] not-italic text-[#0b0b0b] text-[60px] top-[439.5px] whitespace-nowrap">
+          01
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[87px] not-italic text-[#0b0b0b] text-[24px] top-[525px] whitespace-nowrap">
+          확인한 것
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[87px] top-[571.5px] w-[366px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[87px] text-[#333] text-[13.5px] top-[592.5px] w-[366px] whitespace-pre-wrap">•  설문 13명 표본에서 사진 신뢰(76.9%)·위반건축물 불안(61.5%)이 가장 많이 선택된 불편</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[87px] text-[#333] text-[13.5px] top-[645px] w-[366px] whitespace-pre-wrap">•  응답자 모두 연락 포기 경험이 있음</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[87px] text-[#333] text-[13.5px] top-[676.5px] w-[366px] whitespace-pre-wrap">•  연락 수단은 인앱 채팅 선택 46.2%, 전화 선택 7.7%</p>
+        <div class="absolute bg-[#0b0b0b] left-[502.5px] size-[420px] top-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[529.5px] not-italic text-[60px] text-white top-[439.5px] whitespace-nowrap">
+          02
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[529.5px] not-italic text-[24px] text-white top-[525px] whitespace-nowrap">
+          아직 모르는 것
+        </p>
+        <div class="absolute bg-white h-[1.5px] left-[529.5px] top-[571.5px] w-[366px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[529.5px] text-[#cfcfcf] text-[13.5px] top-[592.5px] w-[366px] whitespace-pre-wrap">•  수정 시안이 확인·미확인 상태 이해를 돕고 과신을 줄이는지</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[529.5px] text-[#cfcfcf] text-[13.5px] top-[624px] w-[366px] whitespace-pre-wrap">•  질문 템플릿이 첫 문의 작성을 쉽게 하는지</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[529.5px] text-[#cfcfcf] text-[13.5px] top-[655.5px] w-[366px] whitespace-pre-wrap">•  13명 표본의 경향이 전체 사용자에게도 맞는지</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[529.5px] text-[#cfcfcf] text-[13.5px] top-[687px] w-[366px] whitespace-pre-wrap">•  실제 서비스의 전환율 변화</p>
+        <div class="absolute bg-white left-[945px] size-[420px] top-[420px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-pr leading-[0.92] left-[972px] not-italic text-[#0b0b0b] text-[60px] top-[439.5px] whitespace-nowrap">
+          03
+        </p>
+        <p class="[word-break:break-word] absolute f-pb leading-[1.3] left-[972px] not-italic text-[#0b0b0b] text-[24px] top-[525px] whitespace-nowrap">
+          다음 검증
+        </p>
+        <div class="absolute bg-[#0b0b0b] h-[1.5px] left-[972px] top-[571.5px] w-[366px]" data-name="Rectangle"></div>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[972px] text-[#333] text-[13.5px] top-[592.5px] w-[366px] whitespace-pre-wrap">•  07의 사용성 테스트 3종 실시 후 시안 수정</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[972px] text-[#333] text-[13.5px] top-[624px] w-[366px] whitespace-pre-wrap">•  운영 데이터 접근 시 K1 첫 문의 전송 비율 측정</p>
+        <p class="[word-break:break-word] absolute f-nk font-normal leading-[1.6] left-[972px] text-[#333] text-[13.5px] top-[655.5px] w-[366px] whitespace-pre-wrap">•  설문 표본 확대와 모집·조사 기간 기록</p>
+      </div></div></div></section>
+<div style="background:#efefef;min-height:64px;position:relative;padding:8px 20px 20px"><p style="position:static;margin:0 auto;max-width:1320px;margin:0;font-size:13.5px;color:#6f6d6c;white-space:normal;font-family:Pretendard,Inter,'Noto Sans KR',sans-serif">프로토타입(1차 시안 v6 · 수정 시안은 미구현): dabang-v6-qrju.vercel.app · github.com/treny0930-a11y/dabang-v6</p></div>
+</div>
+</main>
+<script>
+(function(){function fit(){document.querySelectorAll('.wrap').forEach(function(w){var sc=w.querySelector('.sc');if(!sc)return;var k=Math.min(1,w.parentElement.clientWidth/1440);sc.style.transform='scale('+k+')';w.style.height=(sc.offsetHeight*k)+'px';});}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();})();
+</script>
+</body>
+</html>
